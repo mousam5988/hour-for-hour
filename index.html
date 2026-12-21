@@ -1,0 +1,1486 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0F6E68">
+<meta name="description" content="Skill exchange community — trade hours, not money. مجتمع لتبادل المهارات بالساعات بدل الفلوس.">
+<title>ساعة بساعة · Hour for Hour</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F6F3EE; --card:#FFFFFF; --ink:#1F2A2E; --muted:#5C6669; --line:#E5DFD5; --line2:#D8D1C5;
+  --teal:#0F6E68; --teal-ink:#0B524D; --teal-soft:#DCEDEB;
+  --amber:#8A3F06; --amber-soft:#FDF1E3; --danger:#B42318; --danger-soft:#FDECEA;
+  --radius:16px; --nav-h:68px;
+  --font:'IBM Plex Sans Arabic', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.6;-webkit-text-size-adjust:100%}
+a{color:var(--teal)} a:hover{color:var(--teal-ink)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #F4B860;outline-offset:2px}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px}
+.app-pad{padding-bottom:calc(var(--nav-h) + 24px + env(safe-area-inset-bottom))}
+h1,h2,h3{line-height:1.35;margin:0}
+h1{font-size:28px} h2{font-size:22px} h3{font-size:17px}
+p{margin:0}
+.muted{color:var(--muted)} .small{font-size:14px} .xs{font-size:13px}
+.stack{display:flex;flex-direction:column;gap:12px} .stack-lg{display:flex;flex-direction:column;gap:20px}
+.row{display:flex;align-items:center;gap:8px} .between{justify-content:space-between} .wrap-row{flex-wrap:wrap}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;border:1px solid transparent;font-weight:600;font-size:15px;cursor:pointer;text-decoration:none;background:var(--teal);color:#fff}
+.btn:hover{background:var(--teal-ink);color:#fff}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+.btn.block{width:100%;min-height:50px;font-size:16px}
+.btn.ghost{background:transparent;color:var(--teal);border-color:var(--teal)} .btn.ghost:hover{background:var(--teal-soft);color:var(--teal-ink)}
+.btn.soft{background:var(--teal-soft);color:var(--teal-ink)} .btn.soft:hover{background:#cbe4e1}
+.btn.plain{background:transparent;color:var(--ink);border-color:var(--line2)} .btn.plain:hover{background:#efebe4;color:var(--ink)}
+.btn.danger{background:var(--danger-soft);color:var(--danger)} .btn.danger:hover{background:#f9d8d4;color:var(--danger)}
+.btn.sm{min-height:36px;padding:0 12px;font-size:14px;border-radius:10px}
+.linkbtn{background:none;border:0;padding:4px 0;color:var(--teal);font-weight:600;cursor:pointer;text-decoration:underline;font-size:14px}
+.linkbtn.muted{color:var(--muted)}
+label.lbl{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+.field{display:flex;flex-direction:column}
+.hint{font-size:13px;color:var(--muted);margin-top:4px}
+input.inp,select.inp,textarea.inp{width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--line2);border-radius:12px;background:#fff;font-size:16px}
+textarea.inp{min-height:96px;resize:vertical}
+input.inp:focus,select.inp:focus,textarea.inp:focus{border-color:var(--teal);outline:2px solid var(--teal-soft)}
+.ltr{direction:ltr;text-align:start}
+[dir=rtl] .ltr{text-align:right}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips.scroll{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.chip{flex:none;min-height:36px;padding:0 14px;border-radius:18px;border:1px solid var(--line2);background:#fff;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chk{position:relative}
+.chk input{position:absolute;opacity:0;width:1px;height:1px}
+.chk span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line2);background:#fff;font-weight:600;font-size:15px;cursor:pointer}
+.chk input:checked+span{background:var(--teal);color:#fff;border-color:var(--teal)}
+.chk input:focus-visible+span{outline:3px solid #F4B860;outline-offset:2px}
+.seg{display:flex;background:#EAE4DA;border-radius:12px;padding:4px}
+.seg button,.seg label{flex:1;min-height:42px;border:0;border-radius:9px;background:transparent;font-weight:600;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.seg button[aria-pressed=true]{background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg label:has(input:checked){background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.seg label:has(input:focus-visible){outline:3px solid #F4B860}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:2px 10px;border-radius:10px;font-size:12px;font-weight:600;background:#EFEAE2;color:var(--ink)}
+.badge.teal{background:var(--teal-soft);color:var(--teal-ink)}
+.badge.amber{background:var(--amber-soft);color:var(--amber)}
+.badge.red{background:var(--danger-soft);color:var(--danger)}
+.badge.gray{background:#EFEAE2;color:var(--muted)}
+.hours{font-weight:700;color:var(--amber);font-size:14px;white-space:nowrap}
+.avatar{width:36px;height:36px;border-radius:50%;background:var(--teal-soft);color:var(--teal-ink);display:inline-flex;align-items:center;justify-content:center;font-weight:700;flex:none}
+.avatar.lg{width:64px;height:64px;font-size:24px}
+.desc{color:#3a4548;font-size:15px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line}
+.empty{text-align:center;padding:32px 16px;color:var(--muted)}
+.notice{border-radius:12px;padding:12px 14px;font-size:14px;background:var(--amber-soft);color:#5a2a05}
+.notice.teal{background:var(--teal-soft);color:var(--teal-ink)}
+.notice.red{background:var(--danger-soft);color:#7a1810}
+/* header + nav */
+.top{position:sticky;top:0;z-index:20;background:rgba(246,243,238,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;min-height:56px;gap:8px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:18px;text-decoration:none;color:var(--ink);min-width:0;white-space:nowrap}
+.brand span{overflow:hidden;text-overflow:ellipsis}
+.top .row{flex:none}
+.brand:hover{color:var(--ink)}
+.iconbtn{min-width:44px;min-height:44px;border-radius:12px;border:1px solid var(--line2);background:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font-weight:700;font-size:14px;padding:0 10px;color:var(--ink);text-decoration:none}
+.bal-pill{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;min-height:36px;padding:6px 12px;border-radius:16px;background:var(--amber-soft);color:var(--amber);font-size:14px;font-weight:700;text-decoration:none}
+.nav{position:fixed;bottom:0;inset-inline:0;z-index:30;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.nav .inner{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));height:var(--nav-h)}
+.nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;font-weight:600;color:var(--muted);text-decoration:none;position:relative}
+.nav a[aria-current=page]{color:var(--teal)}
+.nav a.plus .pl{width:44px;height:44px;border-radius:50%;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center}
+.nav .dot{position:absolute;top:8px;inset-inline-start:calc(50% + 6px);min-width:18px;height:18px;border-radius:9px;background:var(--danger);color:#fff;font-size:11px;display:flex;align-items:center;justify-content:center;padding:0 5px}
+/* hero */
+.hero{padding:32px 0 8px}
+.logo{width:44px;height:44px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.steps li{display:flex;gap:12px;align-items:flex-start}
+.steps .n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--teal);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:14px}
+.balance-card{background:var(--teal);color:#fff;border-radius:20px;padding:22px}
+.balance-card .big{font-size:40px;font-weight:700;line-height:1.2}
+.stat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px}
+.stat b{display:block;font-size:22px}
+.list-rows>div{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #EFEAE2}
+.list-rows>div:last-child{border-bottom:0}
+.plus{font-weight:700} .plus.pos{color:var(--teal)} .plus.neg{color:var(--amber)}
+.stars{display:flex;gap:4px;direction:ltr;justify-content:center}
+.stars label{cursor:pointer;font-size:32px;color:#d4cbbd;line-height:1}
+.stars input{position:absolute;opacity:0;width:1px;height:1px}
+.stars label.on{color:#D08A16}
+.stars input:focus-visible+span{outline:3px solid #F4B860}
+.demo-bar{background:#2F3A3D;color:#fff;font-size:13px;text-align:center;padding:6px 12px}
+.demo-bar button{background:none;border:0;color:#F4B860;text-decoration:underline;cursor:pointer;font-size:13px}
+/* toast + dialog */
+#toast{position:fixed;inset-inline:0;bottom:calc(var(--nav-h) + 16px + env(safe-area-inset-bottom));display:flex;justify-content:center;pointer-events:none;z-index:60;padding:0 16px}
+#toast .t{background:#1F2A2E;color:#fff;padding:12px 16px;border-radius:12px;font-size:15px;max-width:560px;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+#toast .t.err{background:#7a1810}
+dialog{border:0;border-radius:20px;padding:0;width:min(560px,calc(100vw - 24px));max-height:calc(100vh - 32px);color:var(--ink)}
+dialog::backdrop{background:rgba(20,26,28,.45)}
+dialog .dlg{padding:20px;display:flex;flex-direction:column;gap:14px}
+.spinner{width:28px;height:28px;border:3px solid var(--teal-soft);border-top-color:var(--teal);border-radius:50%;animation:spin 0.9s linear infinite;margin:40px auto}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion: reduce){.spinner{animation-duration:3s}}
+.help h3{margin-top:8px}
+.help ul,.help ol{margin:0;padding-inline-start:22px;display:flex;flex-direction:column;gap:6px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (min-width:700px){ h1{font-size:34px} }
+</style>
+<script src="config.js"></script>
+</head>
+<body>
+<div id="app" aria-live="off"><div class="spinner" role="progressbar" aria-label="Loading"></div></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<dialog id="dlg" aria-labelledby="dlg-title"></dialog>
+<noscript><p style="padding:24px">This app needs JavaScript. التطبيق محتاج JavaScript يكون شغال.</p></noscript>
+
+<script>
+(() => {
+'use strict';
+
+/* =========================================================================
+   1. CONFIG
+   ========================================================================= */
+const CFG = Object.assign({
+  SUPABASE_URL: '', SUPABASE_KEY: '',
+  APP_NAME_AR: 'ساعة بساعة', APP_NAME_EN: 'Hour for Hour',
+  DEFAULT_LANG: 'ar', SUPPORT_WHATSAPP: '', SUPPORT_EMAIL: '',
+  SIGN_IN_METHODS: ['whatsapp', 'email'],
+  SUPABASE_JS_URL: 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js'
+}, window.APP_CONFIG || {});
+const DEMO = !(CFG.SUPABASE_URL && CFG.SUPABASE_KEY);
+const METHODS = (Array.isArray(CFG.SIGN_IN_METHODS) ? CFG.SIGN_IN_METHODS : [CFG.SIGN_IN_METHODS]).filter(m => m === 'whatsapp' || m === 'email');
+if (!METHODS.length) METHODS.push('email');
+const CATS = ['education','languages','tech','career','home','creative','paperwork','care','other'];
+const HOURS_OPTS = [0.5,1,1.5,2,2.5,3,4,5,6,7,8];
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
+  del(k) { try { localStorage.removeItem(k); } catch {} }
+};
+
+/* =========================================================================
+   2. TEXT (Arabic / English)
+   ========================================================================= */
+const I18N = {
+ar: {
+  dir: 'rtl', other_lang: 'English', other_lang_short: 'EN',
+  tagline: 'بنتبادل مهاراتنا، مش فلوسنا.',
+  hero_sub: 'ساعة من وقتك في حاجة بتعرفها، قصاد ساعة من وقت حد تاني في حاجة إنت محتاجها. ساعة الدكتور بساعة السبّاك.',
+  how_title: 'بيشتغل إزاي؟',
+  how1_t: 'سجّل مجانًا', how1_d: 'اكتب مهاراتك، والمنسّق يوافق على عضويتك. هتاخد ساعات هدية تبدأ بيها.',
+  how2_t: 'اعرض أو اطلب', how2_d: 'انشر خدمة تقدر تقدّمها، أو اطلب حاجة محتاجها من الأعضاء.',
+  how3_t: 'اتبادل بالساعات', how3_d: 'لما الخدمة تخلص ومستلمها يأكّد، الساعات بتتنقل لمقدّمها.',
+  email_label: 'الإيميل', email_ph: 'name@example.com', send_code: 'ابعتلي كود الدخول',
+  code_sent: 'بعتنا كود الدخول على {email}. ممكن كمان تدوس على اللينك اللي في الإيميل.',
+  code_label: 'كود الدخول', verify: 'ادخل', resend: 'ابعت الكود تاني', change_email: 'غيّر الإيميل',
+  check_spam: 'لو الإيميل مجاش خلال دقيقتين، بص في الـSpam.',
+  method_whatsapp: 'واتساب', method_email: 'إيميل', signin_with: 'ادخل بـ',
+  wa_label: 'رقمك على واتساب', wa_ph: '01012345678',
+  wa_hint: 'رقم مصري زي 01012345678، أو أي رقم تاني بالكود الدولي زي 00966501234567.',
+  send_wa: 'ابعتلي الكود على واتساب', code_sent_wa: 'بعتنا كود الدخول على واتساب للرقم {phone}.',
+  check_wa: 'الرسالة هتوصلك من حساب واتساب بيزنس باسم المنصة. لو ماوصلتش خلال دقيقة، اطلب الكود تاني.',
+  change_phone: 'غيّر الرقم', login_label: 'بتدخل بـ',
+  err_whatsapp_off: 'الدخول بالواتساب لسه مش متفعّل. ادخل بالإيميل.',
+  err_whatsapp_failed: 'مقدرناش نبعت رسالة واتساب للرقم ده. اتأكد إن الرقم عليه واتساب، أو ادخل بالإيميل.',
+  demo_banner: 'نسخة تجريبية: البيانات وهمية ومتسجلة على الجهاز ده بس.', demo_reset: 'ابدأ التجربة من الأول',
+  demo_code_hint: 'في النسخة التجريبية اكتب أي إيميل أو رقم، والكود هو 123456.',
+  nav_browse: 'المجتمع', nav_exchanges: 'تبادلاتي', nav_new: 'إضافة', nav_wallet: 'رصيدي', nav_profile: 'حسابي',
+  admin: 'لوحة المنسّق', help: 'المساعدة والقواعد', logout: 'تسجيل خروج', language: 'اللغة',
+  onb_title: 'عرّفنا بنفسك', onb_sub: 'البيانات دي بتساعد المنسّق يوافق على عضويتك، وبتساعد الأعضاء يثقوا فيك.',
+  edit_title: 'تعديل بياناتي',
+  f_name: 'الاسم', f_phone: 'رقم الموبايل', f_phone_hint: 'مش هيظهر لحد غير الطرف التاني في تبادل متفق عليه.',
+  f_area: 'المنطقة', f_area_ph: 'مثلًا: مدينة نصر، القاهرة',
+  f_skills: 'مجالات تقدر تساعد فيها', f_skills_hint: 'اختار واحد أو أكتر.',
+  f_bio: 'نبذة قصيرة', f_bio_ph: 'شغلك أو خبرتك، وإيه اللي تحب تقدّمه للمجتمع.',
+  f_agree: 'قريت <a href="#/help" target="_blank" rel="noopener">قواعد المجتمع وسياسة الخصوصية</a> وموافق عليها.',
+  save: 'احفظ', join: 'ابعت طلب العضوية',
+  pending_title: 'طلبك وصل للمنسّق', pending_sub: 'بنراجع العضويات يدويًا علشان المجتمع يفضل آمن ومحترم.',
+  pending_next: ['المنسّق هيراجع بياناتك، وممكن يكلّمك على الموبايل.', 'أول ما يوافق، هتلاقي {hours} في رصيدك هدية.', 'ساعتها تقدر تنشر وتطلب خدمات.'],
+  edit_profile: 'عدّل بياناتي', demo_approve: 'وافق على نفسي (في التجربة بس)', refresh: 'تحديث',
+  suspended_title: 'عضويتك موقوفة', suspended_sub: 'لو شايف إن ده حصل بالغلط، كلّم المنسّق.',
+  offers: 'عروض الخدمات', requests: 'طلبات الأعضاء', search_ph: 'دوّر على خدمة…', search: 'بحث', all: 'الكل',
+  empty_offers: 'مفيش عروض هنا لسه.', empty_requests: 'مفيش طلبات هنا لسه.', post_first: 'انشر أول واحد',
+  your_listing: 'ده إعلانك', report: 'إبلاغ',
+  request_service: 'اطلب الخدمة', offer_help: 'أقدر أساعد',
+  costs: 'هتدفع {h}', earns: 'هتكسب {h}',
+  mode_online: 'أونلاين', mode_in_person: 'وجهًا لوجه', mode_either: 'أونلاين أو وجهًا لوجه',
+  rating_none: 'لسه مفيش تقييم', exchanges_n: '{n} تبادل',
+  cat_education: 'تعليم', cat_languages: 'لغات', cat_tech: 'تقنية', cat_career: 'شغل ومهن', cat_home: 'بيت وتصليحات',
+  cat_creative: 'إبداع وتصميم', cat_paperwork: 'أوراق ومصالح', cat_care: 'رعاية وصحبة', cat_other: 'حاجات تانية',
+  modal_request_title: 'طلب خدمة', modal_help_title: 'عرض مساعدة',
+  modal_request_body: 'بعد موافقة {name}، هيتحجز {h} من رصيدك. الساعات مش هتتنقل غير لما إنت تأكّد إن الخدمة اتعملت.',
+  modal_help_body: 'بعد موافقة {name}، هتقدّم الخدمة، وأول ما يتأكّد إنها اتعملت هتكسب {h}.',
+  note_label: 'رسالة قصيرة (اختياري)', note_ph: 'مثلًا: المواعيد اللي تناسبك',
+  send_request: 'ابعت', cancel: 'إلغاء', close: 'إغلاق', confirm: 'تأكيد',
+  not_enough: 'رصيدك {b}، والخدمة دي محتاجة {h}. قدّم خدمة الأول علشان تكسب ساعات.',
+  new_title: 'إعلان جديد', new_sub: 'اعرض مهارة تقدر تقدّمها، أو اطلب حاجة محتاجها.',
+  kind_offer: 'أنا بقدّم خدمة', kind_request: 'أنا محتاج خدمة',
+  f_category: 'المجال', f_title: 'العنوان', f_title_ph: 'مثلًا: محادثة إنجليزي للمبتدئين',
+  f_desc: 'التفاصيل', f_desc_ph: 'إيه بالظبط، ومين يستفيد، والمواعيد المناسبة.',
+  f_hours: 'المدة بالساعات', f_mode: 'طريقة التنفيذ', f_area_listing: 'المكان (لو وجهًا لوجه)',
+  not_allowed_title: 'ممنوع في المنصة',
+  not_allowed_short: 'تشخيص طبي أو وصف أدوية، تمثيل قانوني، مسك فلوس أو حسابات حد، بيع منتجات، أي نشاط سياسي، أو أي حاجة مخالفة للقانون.',
+  publish: 'انشر الإعلان', listing_posted: 'الإعلان اتنشر.',
+  ex_title: 'تبادلاتي', ex_active: 'شغالة', ex_history: 'اللي خلصت', ex_empty: 'مفيش تبادلات هنا.',
+  ex_empty_cta: 'شوف العروض',
+  st_proposed: 'في انتظار الرد', st_accepted: 'متفق عليه', st_completed: 'تم', st_declined: 'اترفض',
+  st_cancelled: 'اتلغى', st_disputed: 'عند المنسّق', st_refunded: 'الساعات رجعت',
+  role_receive: 'إنت بتستلم الخدمة من {name}', role_provide: 'إنت بتقدّم الخدمة لـ{name}',
+  hint_wait: 'مستنيين رد {name}.',
+  hint_incoming_receive: 'وصلك عرض من {name} لتقديم الخدمة دي ليك. لو وافقت، هيتحجز {h} من رصيدك.',
+  hint_incoming_provide: 'وصلك طلب من {name} للخدمة دي. لو وافقت وقدّمتها، هتكسب {h}.',
+  hint_acc_receiver: 'الساعات محجوزة. بعد ما تستلم الخدمة، دوس "الخدمة اتعملت" علشان الساعات توصل لـ{name}.',
+  hint_acc_provider: 'اتفقوا على الميعاد وقدّم الخدمة لـ{name}. بعد التأكيد، الساعات هتوصلك.',
+  hint_disputed: 'المنسّق بيراجع المشكلة وهيتواصل معاكم.',
+  hint_completed: 'التبادل خلص. شكرًا ليك.',
+  accept: 'موافق', decline: 'مش موافق', cancel_request: 'إلغاء الطلب',
+  contact: 'تواصل', confirm_done: 'الخدمة اتعملت', report_problem: 'في مشكلة',
+  cancel_refund: 'إلغاء ورجّع الساعات', rate: 'قيّم التبادل', rated: 'قيّمت التبادل ده',
+  confirm_done_q: 'متأكد إنك استلمت الخدمة؟ {h} هتتنقل لـ{name}، والخطوة دي مش بترجع.',
+  cancel_refund_q: 'هيتلغى التبادل و{h} هترجع لـ{name}.',
+  decline_q: 'متأكد إنك مش موافق على الطلب ده؟',
+  dispute_title: 'إيه المشكلة؟', dispute_label: 'اكتب اللي حصل باختصار. المنسّق هيقراه ويتواصل معاكم.',
+  contact_title: 'بيانات التواصل', whatsapp: 'واتساب', call: 'اتصال',
+  contact_note: 'اتفقوا على الميعاد والتفاصيل. لو أول مرة تتقابلوا، اختاروا مكان عام.',
+  review_title: 'قيّم التبادل', stars_label: 'التقييم', comment_label: 'تعليق (اختياري)', send: 'ابعت',
+  hours_unit: 'ساعة', wallet_title: 'رصيد الساعات', balance: 'رصيدك الحالي', held: 'محجوز في تبادلات', earned_total: 'كسبته لحد دلوقتي',
+  history: 'آخر الحركات', ledger_empty: 'لسه مفيش حركات.',
+  r_welcome: 'ساعات هدية للعضو الجديد', r_escrow_hold: 'اتحجز لـ: {memo}', r_escrow_refund: 'رجع من: {memo}',
+  r_earned: 'كسبته من: {memo}', r_admin_adjust: 'تعديل من المنسّق: {memo}',
+  wallet_rule: 'ساعة = ساعة، مهما كانت المهارة. الساعات مش فلوس، ومينفعش تتباع أو تتحوّل لفلوس.',
+  profile_title: 'حسابي', my_listings: 'إعلاناتي', no_listings: 'لسه مانشرتش إعلانات.',
+  hide: 'إخفاء', show: 'إظهار', hidden: 'مخفي', member_since: 'عضو من {d}', settings: 'الإعدادات',
+  admin_title: 'لوحة المنسّق', tab_overview: 'نظرة عامة', tab_members: 'الأعضاء', tab_disputes: 'المشاكل', tab_reports: 'البلاغات',
+  s_members_approved: 'أعضاء مفعّلين', s_members_pending: 'في انتظار الموافقة', s_listings_active: 'إعلانات شغالة',
+  s_exchanges_completed: 'تبادلات تمت', s_hours_exchanged: 'ساعات اتبادلت', s_exchanges_open: 'تبادلات مفتوحة',
+  s_disputes_open: 'مشاكل مفتوحة', s_reports_open: 'بلاغات مفتوحة',
+  f_status_pending: 'في الانتظار', f_status_approved: 'مفعّلين', f_status_suspended: 'موقوفين', f_status_all: 'الكل', f_status_new: 'لسه ماكملوش',
+  m_status_new: 'ماكملش التسجيل', m_status_pending: 'في انتظار الموافقة', m_status_approved: 'مفعّل', m_status_suspended: 'موقوف',
+  approve: 'وافق', suspend: 'إيقاف', reinstate: 'إعادة تفعيل', adjust_hours: 'تعديل الساعات',
+  delta_label: 'عدد الساعات (+ للإضافة، − للخصم)', memo_label: 'السبب', coordinator: 'منسّق',
+  suspend_q: 'إيقاف {name}؟ كل إعلانات العضو هتتخفي.',
+  pay_provider: 'الخدمة اتعملت: ادفع لمقدّمها', refund_receiver: 'ماتعملتش: رجّع الساعات',
+  dispute_by: 'اللي فتح المشكلة: {who}', provider: 'مقدّم الخدمة', receiver: 'مستلم الخدمة',
+  close_report: 'اقفل البلاغ', hide_listing_close: 'اخفي الإعلان واقفل', no_items: 'مفيش حاجة هنا.',
+  report_title: 'إبلاغ عن إعلان', report_reason: 'إيه المشكلة؟', report_sent: 'البلاغ وصل للمنسّق. شكرًا.',
+  balance_label: 'الرصيد', email: 'الإيميل', phone: 'الموبايل',
+  err_generic: 'حصلت مشكلة. جرّب تاني.', err_network: 'مفيش اتصال بالإنترنت أو السيرفر مش بيرد.',
+  err_not_approved: 'عضويتك لسه ماتفعّلتش.', err_listing_not_found: 'الإعلان ده مش متاح دلوقتي.',
+  err_own_listing: 'ده إعلانك.', err_already_requested: 'إنت باعت طلب على الإعلان ده بالفعل.',
+  err_insufficient_balance: 'الرصيد مش كفاية.', err_invalid_state: 'حالة التبادل اتغيّرت. حدّث الصفحة.',
+  err_forbidden: 'مش مسموح بالخطوة دي.', err_receiver_must_dispute: 'بعد الاتفاق، لو في مشكلة دوس "في مشكلة" والمنسّق هيحلّها.',
+  err_reason_required: 'اكتب السبب.', err_name_required: 'اكتب اسمك.', err_phone_invalid: 'رقم الموبايل مش صحيح.',
+  err_rules_not_accepted: 'لازم توافق على القواعد.', err_hours_too_high: 'المدة أكبر من المسموح.',
+  err_too_many_listings: 'عندك إعلانات كتير شغالة. اخفي واحد الأول.', err_already_reviewed: 'إنت قيّمت التبادل ده قبل كده.',
+  err_not_yet_accepted: 'التواصل بيتفتح بعد الموافقة.', err_cannot_change_self: 'مينفعش توقف نفسك.',
+  err_delta_invalid: 'عدد الساعات مش صحيح.', err_code_invalid: 'الكود غلط أو انتهى. اطلب كود جديد.',
+  err_email_invalid: 'اكتب إيميل صحيح.', err_rate_limit: 'طلبات كتير ورا بعض. استنى دقيقة وجرّب تاني.',
+  err_title_short: 'العنوان قصير أوي.', err_config: 'إعدادات Supabase مش مظبوطة. راجع ملف config.js.',
+  t_saved: 'اتحفظ.', t_requested: 'الطلب اتبعت.', t_accepted: 'اتفقتوا. تقدروا تتواصلوا دلوقتي.', t_declined: 'اترفض.',
+  t_completed: 'تمام! الساعات اتنقلت.', t_cancelled: 'اتلغى.', t_refunded: 'اتلغى والساعات رجعت.',
+  t_disputed: 'المشكلة وصلت للمنسّق.', t_reviewed: 'شكرًا على التقييم.', t_updated: 'اتحدّث.',
+  demo_auto_accept: '(تجربة) التبادل مع {name} اتقبل.', demo_auto_complete: '(تجربة) الخدمة مع {name} اتأكدت، وكسبت {h}.',
+  offline: 'إنت أوفلاين دلوقتي.',
+  help_title: 'المساعدة والقواعد', back: 'رجوع', support: 'كلّم المنسّق',
+},
+en: {
+  dir: 'ltr', other_lang: 'العربية', other_lang_short: 'ع',
+  tagline: 'We trade skills, not money.',
+  hero_sub: 'An hour of your time doing something you know, for an hour of someone else’s time doing something you need. A doctor’s hour equals a plumber’s hour.',
+  how_title: 'How it works',
+  how1_t: 'Join for free', how1_d: 'List your skills and a coordinator approves you. You get welcome hours to start.',
+  how2_t: 'Offer or ask', how2_d: 'Post a service you can give, or ask members for something you need.',
+  how3_t: 'Exchange in hours', how3_d: 'When the service is done and the receiver confirms, the hours move to the provider.',
+  email_label: 'Email', email_ph: 'name@example.com', send_code: 'Send me a sign-in code',
+  code_sent: 'We sent a sign-in code to {email}. You can also tap the link in that email.',
+  code_label: 'Sign-in code', verify: 'Sign in', resend: 'Resend code', change_email: 'Change email',
+  check_spam: 'No email within 2 minutes? Check your spam folder.',
+  method_whatsapp: 'WhatsApp', method_email: 'Email', signin_with: 'Sign in with',
+  wa_label: 'Your WhatsApp number', wa_ph: '01012345678',
+  wa_hint: 'An Egyptian number like 01012345678, or any other number with its country code, like +966501234567.',
+  send_wa: 'Send me a code on WhatsApp', code_sent_wa: 'We sent a sign-in code by WhatsApp to {phone}.',
+  check_wa: 'It comes from the platform’s WhatsApp Business account. Nothing within a minute? Request the code again.',
+  change_phone: 'Change number', login_label: 'Signed in with',
+  err_whatsapp_off: 'WhatsApp sign-in isn’t switched on yet. Please use email.',
+  err_whatsapp_failed: 'We couldn’t send a WhatsApp message to this number. Check it has WhatsApp, or use email.',
+  demo_banner: 'Demo version: data is fake and stays on this device only.', demo_reset: 'Restart the demo',
+  demo_code_hint: 'In the demo, use any email or number. The code is 123456.',
+  nav_browse: 'Community', nav_exchanges: 'Exchanges', nav_new: 'Post', nav_wallet: 'Hours', nav_profile: 'Account',
+  admin: 'Coordinator panel', help: 'Help & rules', logout: 'Sign out', language: 'Language',
+  onb_title: 'Tell us about yourself', onb_sub: 'This helps the coordinator approve you and helps members trust you.',
+  edit_title: 'Edit my details',
+  f_name: 'Name', f_phone: 'Mobile number', f_phone_hint: 'Only shown to the other person in an agreed exchange.',
+  f_area: 'Area', f_area_ph: 'e.g. Nasr City, Cairo',
+  f_skills: 'Areas you can help with', f_skills_hint: 'Pick one or more.',
+  f_bio: 'Short bio', f_bio_ph: 'Your work or experience, and what you’d like to offer.',
+  f_agree: 'I have read and accept the <a href="#/help" target="_blank" rel="noopener">community rules and privacy policy</a>.',
+  save: 'Save', join: 'Send membership request',
+  pending_title: 'Your request reached the coordinator', pending_sub: 'We review members by hand to keep the community safe and respectful.',
+  pending_next: ['The coordinator reviews your details and may call you.', 'Once approved, you get {hours} as a welcome gift.', 'Then you can post and request services.'],
+  edit_profile: 'Edit my details', demo_approve: 'Approve myself (demo only)', refresh: 'Refresh',
+  suspended_title: 'Your membership is suspended', suspended_sub: 'If you think this is a mistake, contact the coordinator.',
+  offers: 'Offers', requests: 'Requests', search_ph: 'Search services…', search: 'Search', all: 'All',
+  empty_offers: 'No offers here yet.', empty_requests: 'No requests here yet.', post_first: 'Post the first one',
+  your_listing: 'Your listing', report: 'Report',
+  request_service: 'Request', offer_help: 'I can help',
+  costs: 'Costs {h}', earns: 'Earn {h}',
+  mode_online: 'Online', mode_in_person: 'In person', mode_either: 'Online or in person',
+  rating_none: 'No ratings yet', exchanges_n: '{n} exchanges',
+  cat_education: 'Education', cat_languages: 'Languages', cat_tech: 'Tech', cat_career: 'Work & careers', cat_home: 'Home & repairs',
+  cat_creative: 'Creative & design', cat_paperwork: 'Paperwork', cat_care: 'Care & company', cat_other: 'Other',
+  modal_request_title: 'Request a service', modal_help_title: 'Offer to help',
+  modal_request_body: 'When {name} accepts, {h} will be held from your balance. They only move to {name} after you confirm the service happened.',
+  modal_help_body: 'If {name} accepts, you do the service. Once they confirm it happened, you earn {h}.',
+  note_label: 'Short message (optional)', note_ph: 'e.g. times that suit you',
+  send_request: 'Send', cancel: 'Cancel', close: 'Close', confirm: 'Confirm',
+  not_enough: 'Your balance is {b} and this service needs {h}. Offer a service first to earn hours.',
+  new_title: 'New listing', new_sub: 'Offer a skill you can give, or ask for something you need.',
+  kind_offer: 'I’m offering', kind_request: 'I need help',
+  f_category: 'Category', f_title: 'Title', f_title_ph: 'e.g. English conversation for beginners',
+  f_desc: 'Details', f_desc_ph: 'What exactly, who it suits, and good times.',
+  f_hours: 'Duration in hours', f_mode: 'How', f_area_listing: 'Place (if in person)',
+  not_allowed_title: 'Not allowed on the platform',
+  not_allowed_short: 'Medical diagnosis or prescriptions, legal representation, handling anyone’s money or accounts, selling products, any political activity, or anything illegal.',
+  publish: 'Publish', listing_posted: 'Your listing is live.',
+  ex_title: 'My exchanges', ex_active: 'Active', ex_history: 'History', ex_empty: 'No exchanges here.',
+  ex_empty_cta: 'Browse offers',
+  st_proposed: 'Awaiting reply', st_accepted: 'Agreed', st_completed: 'Done', st_declined: 'Declined',
+  st_cancelled: 'Cancelled', st_disputed: 'With coordinator', st_refunded: 'Hours returned',
+  role_receive: 'You receive this from {name}', role_provide: 'You provide this to {name}',
+  hint_wait: 'Waiting for {name} to reply.',
+  hint_incoming_receive: '{name} wants to provide this for you. If you accept, {h} will be held from your balance.',
+  hint_incoming_provide: '{name} is asking you for this. If you accept and do it, you earn {h}.',
+  hint_acc_receiver: 'Your hours are held. After you receive the service, tap “Service done” so {name} gets the hours.',
+  hint_acc_provider: 'Agree on a time and provide the service. Then {name} confirms and the hours come to you.',
+  hint_disputed: 'A coordinator is reviewing this and will contact you both.',
+  hint_completed: 'This exchange is complete. Thank you.',
+  accept: 'Accept', decline: 'Decline', cancel_request: 'Cancel request',
+  contact: 'Contact', confirm_done: 'Service done', report_problem: 'Report a problem',
+  cancel_refund: 'Cancel and return hours', rate: 'Rate this exchange', rated: 'You rated this exchange',
+  confirm_done_q: 'Did you receive the service? {h} will move to {name}. This can’t be undone.',
+  cancel_refund_q: 'The exchange will be cancelled and {h} returned to {name}.',
+  decline_q: 'Decline this request?',
+  dispute_title: 'What went wrong?', dispute_label: 'Describe what happened. The coordinator will read it and contact you.',
+  contact_title: 'Contact details', whatsapp: 'WhatsApp', call: 'Call',
+  contact_note: 'Agree on time and details. If it’s your first meeting, choose a public place.',
+  review_title: 'Rate this exchange', stars_label: 'Rating', comment_label: 'Comment (optional)', send: 'Send',
+  hours_unit: 'hours', wallet_title: 'Hour balance', balance: 'Current balance', held: 'Held in exchanges', earned_total: 'Earned so far',
+  history: 'Recent activity', ledger_empty: 'No activity yet.',
+  r_welcome: 'Welcome hours for new members', r_escrow_hold: 'Held for: {memo}', r_escrow_refund: 'Returned from: {memo}',
+  r_earned: 'Earned from: {memo}', r_admin_adjust: 'Coordinator adjustment: {memo}',
+  wallet_rule: 'One hour equals one hour, whatever the skill. Hours are not money and can’t be sold or cashed out.',
+  profile_title: 'My account', my_listings: 'My listings', no_listings: 'You haven’t posted any listings yet.',
+  hide: 'Hide', show: 'Show', hidden: 'Hidden', member_since: 'Member since {d}', settings: 'Settings',
+  admin_title: 'Coordinator panel', tab_overview: 'Overview', tab_members: 'Members', tab_disputes: 'Disputes', tab_reports: 'Reports',
+  s_members_approved: 'Active members', s_members_pending: 'Awaiting approval', s_listings_active: 'Active listings',
+  s_exchanges_completed: 'Completed exchanges', s_hours_exchanged: 'Hours exchanged', s_exchanges_open: 'Open exchanges',
+  s_disputes_open: 'Open disputes', s_reports_open: 'Open reports',
+  f_status_pending: 'Pending', f_status_approved: 'Active', f_status_suspended: 'Suspended', f_status_all: 'All', f_status_new: 'Incomplete',
+  m_status_new: 'Sign-up incomplete', m_status_pending: 'Awaiting approval', m_status_approved: 'Active', m_status_suspended: 'Suspended',
+  approve: 'Approve', suspend: 'Suspend', reinstate: 'Reinstate', adjust_hours: 'Adjust hours',
+  delta_label: 'Hours (+ to add, − to remove)', memo_label: 'Reason', coordinator: 'Coordinator',
+  suspend_q: 'Suspend {name}? Their listings will be hidden.',
+  pay_provider: 'Service happened: pay provider', refund_receiver: 'Didn’t happen: refund receiver',
+  dispute_by: 'Raised by: {who}', provider: 'provider', receiver: 'receiver',
+  close_report: 'Close report', hide_listing_close: 'Hide listing & close', no_items: 'Nothing here.',
+  report_title: 'Report a listing', report_reason: 'What’s the problem?', report_sent: 'Report sent to the coordinator. Thank you.',
+  balance_label: 'Balance', email: 'Email', phone: 'Mobile',
+  err_generic: 'Something went wrong. Please try again.', err_network: 'No internet connection or the server isn’t responding.',
+  err_not_approved: 'Your membership isn’t active yet.', err_listing_not_found: 'This listing isn’t available now.',
+  err_own_listing: 'This is your own listing.', err_already_requested: 'You already sent a request on this listing.',
+  err_insufficient_balance: 'Not enough hours.', err_invalid_state: 'This exchange changed. Please refresh.',
+  err_forbidden: 'You can’t do that.', err_receiver_must_dispute: 'After agreeing, use “Report a problem” and the coordinator will resolve it.',
+  err_reason_required: 'Please write a reason.', err_name_required: 'Please enter your name.', err_phone_invalid: 'That mobile number isn’t valid.',
+  err_rules_not_accepted: 'You need to accept the rules.', err_hours_too_high: 'Duration is above the limit.',
+  err_too_many_listings: 'You have too many active listings. Hide one first.', err_already_reviewed: 'You already rated this exchange.',
+  err_not_yet_accepted: 'Contact opens after acceptance.', err_cannot_change_self: 'You can’t suspend yourself.',
+  err_delta_invalid: 'That number of hours isn’t valid.', err_code_invalid: 'Wrong or expired code. Request a new one.',
+  err_email_invalid: 'Please enter a valid email.', err_rate_limit: 'Too many attempts. Wait a minute and try again.',
+  err_title_short: 'The title is too short.', err_config: 'Supabase settings are wrong. Check config.js.',
+  t_saved: 'Saved.', t_requested: 'Request sent.', t_accepted: 'Agreed. You can contact each other now.', t_declined: 'Declined.',
+  t_completed: 'Done! The hours moved.', t_cancelled: 'Cancelled.', t_refunded: 'Cancelled and hours returned.',
+  t_disputed: 'Sent to the coordinator.', t_reviewed: 'Thanks for rating.', t_updated: 'Updated.',
+  demo_auto_accept: '(Demo) {name} accepted the exchange.', demo_auto_complete: '(Demo) {name} confirmed the service. You earned {h}.',
+  offline: 'You are offline.',
+  help_title: 'Help & rules', back: 'Back', support: 'Contact the coordinator',
+}};
+
+const HELP = {
+ar: [
+  ['الفكرة ببساطة', 'p', 'منصة مجتمعية لتبادل الخدمات بالوقت بدل الفلوس. كل ساعة بتقدّمها لعضو، بتكسب ساعة تقدر تستخدمها في خدمة من أي عضو تاني. كل المهارات ليها نفس القيمة: ساعة بساعة.'],
+  ['خطوات التبادل', 'ol', [
+    'تطلب خدمة من عرض، أو تعرض مساعدتك على طلب.',
+    'الطرف التاني يوافق. ساعتها الساعات بتتحجز من رصيد مستلم الخدمة، وبيانات التواصل بتظهر للطرفين.',
+    'تتفقوا على الميعاد وتتم الخدمة.',
+    'مستلم الخدمة يدوس "الخدمة اتعملت"، والساعات تتنقل لمقدّمها.',
+    'كل طرف يقيّم التاني.']],
+  ['لو حصلت مشكلة', 'ul', [
+    'قبل الموافقة: أي طرف يقدر يلغي من غير أي خصم.',
+    'بعد الموافقة: مقدّم الخدمة يقدر يلغي والساعات ترجع للمستلم.',
+    'لو في خلاف، أي طرف يدوس "في مشكلة"، والساعات بتفضل محجوزة لحد ما المنسّق يقرر.']],
+  ['قواعد المجتمع', 'ol', [
+    'الاحترام والأدب في كل تعامل.',
+    'الالتزام بالمواعيد، ولو هتعتذر اعتذر بدري.',
+    'وصف الخدمة بصدق، ومتعرضش حاجة ماتعرفش تعملها.',
+    'الساعات مش فلوس: ممنوع بيعها أو شراؤها أو طلب أي مقابل مادي.',
+    'المنصة للتعاون العملي بس: ممنوع أي نقاش أو نشاط سياسي أو ديني جدلي.',
+    'المنسّق من حقه يوقف أي عضو يخالف القواعد.']],
+  ['خدمات ممنوعة', 'ul', [
+    'التشخيص الطبي أو وصف الأدوية أو أي علاج.',
+    'التمثيل القانوني أو الاستشارة القانونية الملزمة.',
+    'مسك فلوس حد، أو التعامل مع حساباته البنكية أو كلمات السر بتاعته.',
+    'بيع أو شراء منتجات (المنصة للخدمات بس).',
+    'أي حاجة مخالفة للقانون أو تعرّض حد للخطر.']],
+  ['نصايح للأمان', 'ul', [
+    'أول مقابلة تكون أونلاين أو في مكان عام.',
+    'قول لحد من أهلك على الميعاد والمكان.',
+    'رعاية الأطفال ودخول البيوت بس مع أعضاء ليهم تقييمات وبتعرفهم.',
+    'متشاركش أي كلمة سر أو بيانات بنكية مع أي حد.',
+    'أي حاجة تقلقك: دوس "إبلاغ" أو "في مشكلة".']],
+  ['الخصوصية', 'ul', [
+    'بنجمع: الإيميل أو رقم الواتساب اللي بتدخل بيه، والاسم، والموبايل، والمنطقة، والمهارات، وإعلاناتك، وسجل تبادلاتك وتقييماتك.',
+    'رقم موبايلك مش بيظهر لحد غير الطرف التاني في تبادل متفق عليه، والمنسّقين.',
+    'الأعضاء المفعّلين بيشوفوا اسمك ومنطقتك ومهاراتك وتقييمك.',
+    'مابنبيعش بياناتك، ومابنستخدمهاش في إعلانات.',
+    'البيانات متخزنة على Supabase. نهدف للالتزام بقانون حماية البيانات الشخصية المصري رقم 151 لسنة 2020.',
+    'علشان تمسح حسابك أو بياناتك، كلّم المنسّق.']],
+  ['أسئلة متكررة', 'qa', [
+    ['هل المنصة مجانية؟', 'أيوه، التسجيل والاستخدام مجاني.'],
+    ['ليه الموافقة على العضوية بتاخد وقت؟', 'لأن المنسّق بيراجع كل عضو بنفسه علشان الثقة بين الأعضاء.'],
+    ['ممكن رصيدي يخلص؟', 'أيوه. علشان تطلب خدمات لازم تقدّم خدمات. ابدأ بالساعات الهدية، وبعدها انشر عرض.'],
+    ['الطرف التاني مأكّدش إن الخدمة اتعملت؟', 'كلّمه الأول. لو مفيش رد، دوس "في مشكلة" والمنسّق هيحسم.']]],
+],
+en: [
+  ['The idea', 'p', 'A community platform for exchanging services with time instead of money. Every hour you give a member earns you an hour you can spend on a service from any other member. Every skill has the same value: hour for hour.'],
+  ['How an exchange works', 'ol', [
+    'Request a service from an offer, or offer help on a request.',
+    'The other person accepts. The receiver’s hours are then held, and contact details open to both of you.',
+    'Agree on a time and do the service.',
+    'The receiver taps “Service done” and the hours move to the provider.',
+    'You rate each other.']],
+  ['If something goes wrong', 'ul', [
+    'Before acceptance: either side can cancel at no cost.',
+    'After acceptance: the provider can cancel and the hours return to the receiver.',
+    'If you disagree, either side taps “Report a problem”. The hours stay held until the coordinator decides.']],
+  ['Community rules', 'ol', [
+    'Be respectful and polite in every interaction.',
+    'Be on time. If you must cancel, do it early.',
+    'Describe services honestly. Don’t offer what you can’t do.',
+    'Hours are not money: no selling, buying or asking for payment.',
+    'This is for practical cooperation only: no political or divisive religious activity.',
+    'Coordinators may suspend anyone who breaks the rules.']],
+  ['Services that are not allowed', 'ul', [
+    'Medical diagnosis, prescriptions or any treatment.',
+    'Legal representation or binding legal advice.',
+    'Handling anyone’s money, bank accounts or passwords.',
+    'Buying or selling products (services only).',
+    'Anything illegal or that puts someone at risk.']],
+  ['Safety tips', 'ul', [
+    'Make your first meeting online or in a public place.',
+    'Tell a family member when and where you are meeting.',
+    'Childcare and home visits only with rated members you know.',
+    'Never share passwords or bank details with anyone.',
+    'Anything worrying: tap “Report” or “Report a problem”.']],
+  ['Privacy', 'ul', [
+    'We collect: the email or WhatsApp number you sign in with, your name, mobile number, area, skills, your listings, and your exchange and rating history.',
+    'Your mobile number is only shown to the other person in an agreed exchange, and to coordinators.',
+    'Active members can see your name, area, skills and rating.',
+    'We don’t sell your data or use it for advertising.',
+    'Data is stored on Supabase. We aim to follow Egypt’s Personal Data Protection Law (No. 151 of 2020).',
+    'To delete your account or data, contact the coordinator.']],
+  ['FAQ', 'qa', [
+    ['Is it free?', 'Yes. Joining and using the platform is free.'],
+    ['Why does approval take time?', 'A coordinator reviews every member personally to keep trust high.'],
+    ['Can I run out of hours?', 'Yes. To receive services you need to give services. Start with your welcome hours, then post an offer.'],
+    ['The other person never confirmed?', 'Message them first. If there is no reply, tap “Report a problem” and the coordinator will decide.']]],
+]};
+
+/* =========================================================================
+   3. HELPERS
+   ========================================================================= */
+let LANG = store.get('sb_lang', null) || (CFG.DEFAULT_LANG === 'en' ? 'en' : 'ar');
+const t = (k, vars) => {
+  let s = (I18N[LANG] && I18N[LANG][k]);
+  if (s === undefined) s = I18N.en[k] !== undefined ? I18N.en[k] : k;
+  if (vars && typeof s === 'string') s = s.replace(/\{(\w+)\}/g, (_, v) => (vars[v] !== undefined ? vars[v] : ''));
+  return s;
+};
+const appName = () => (LANG === 'ar' ? CFG.APP_NAME_AR : CFG.APP_NAME_EN);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const num = v => Number(v || 0);
+function hrs(v) {
+  const n = Math.round(num(v) * 10) / 10;
+  if (LANG === 'ar') {
+    if (n === 0.5) return 'نص ساعة';
+    if (n === 1) return 'ساعة';
+    if (n === 1.5) return 'ساعة ونص';
+    if (n === 2) return 'ساعتين';
+    if (n > 2 && n <= 10) return n + ' ساعات';
+    return n + ' ساعة';
+  }
+  return n + (n === 1 ? ' hour' : ' hours');
+}
+function fmtDate(d) {
+  try { return new Intl.DateTimeFormat(LANG === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(d)); }
+  catch { return String(d).slice(0, 10); }
+}
+const initial = name => esc((String(name || '?').trim()[0] || '?').toUpperCase());
+const rating = p => (p && p.rating_count ? (p.rating_sum / p.rating_count).toFixed(1) + ' ★' : t('rating_none'));
+const catLabel = c => t('cat_' + c);
+const modeLabel = m => t('mode_' + m);
+function normPhone(v) {
+  let d = String(v || '').trim().replace(/[\s\-().\u200e\u200f]/g, '');
+  d = d.replace(/[\u0660-\u0669]/g, c => String(c.charCodeAt(0) - 0x0660)).replace(/[\u06f0-\u06f9]/g, c => String(c.charCodeAt(0) - 0x06f0));
+  if (d.startsWith('00')) d = '+' + d.slice(2);
+  if (!d.startsWith('+')) {
+    if (/^0\d{10}$/.test(d)) d = '+20' + d.slice(1);
+    else if (/^1\d{9}$/.test(d)) d = '+20' + d;
+    else if (/^20\d{10}$/.test(d)) d = '+' + d;
+    else return null;
+  }
+  return /^\+[1-9]\d{7,14}$/.test(d) ? d : null;
+}
+function waNumber(phone) {
+  let d = String(phone || '').replace(/\D/g, '');
+  if (d.startsWith('00')) d = d.slice(2);
+  if (d.length === 11 && d.startsWith('0')) d = '20' + d.slice(1);
+  return d;
+}
+function errText(e) {
+  const m = String((e && (e.message || e.error_description || e.msg)) || e || '');
+  const codes = ['not_approved','listing_not_found','own_listing','already_requested','insufficient_balance','invalid_state','forbidden',
+    'receiver_must_dispute','reason_required','name_required','phone_invalid','rules_not_accepted','hours_too_high','too_many_listings',
+    'already_reviewed','not_yet_accepted','cannot_change_self','delta_invalid','code_invalid','email_invalid','rate_limit','title_short','config',
+    'whatsapp_off','whatsapp_failed'];
+  for (const c of codes) if (m.includes(c)) return t('err_' + c);
+  if (/expired|invalid.*(otp|token)|token.*(invalid|expired)/i.test(m)) return t('err_code_invalid');
+  if (/phone.*(disabled|not enabled)|unsupported phone provider|phone_provider_disabled/i.test(m)) return t('err_whatsapp_off');
+  if (/invalid phone|phone number.*(invalid|format)/i.test(m)) return t('err_phone_invalid');
+  if (/sending.*(otp|sms|confirmation)|sms_send_failed|twilio|whatsapp/i.test(m)) return t('err_whatsapp_failed');
+  if (/rate limit|too many|security purposes/i.test(m)) return t('err_rate_limit');
+  if (/failed to fetch|network|load failed/i.test(m)) return t('err_network');
+  if (/char_length|check constraint.*title/i.test(m)) return t('err_title_short');
+  console.error(e);
+  return t('err_generic');
+}
+const icons = {
+  home: '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
+  swap: '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14l-3-3M20 16H6l3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  plus: '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
+  glass: '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12M6 21h12M7 3c0 6 10 6 10 9s-10 3-10 9M17 3c0 6-10 6-10 9s10 3 10 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+  user: '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 21c1.6-4.3 4.8-5.5 8-5.5s6.4 1.2 8 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+  help: '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+  logo: '<svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#0F6E68"/><path d="M14 19h18l-4-4M34 29H16l4 4" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  logoSm: '<svg width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#0F6E68"/><path d="M14 19h18l-4-4M34 29H16l4 4" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+};
+
+/* =========================================================================
+   4. DATA LAYER — LIVE (Supabase)
+   ========================================================================= */
+function loadScript(src) {
+  return new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => rej(new Error('network')); document.head.appendChild(s); });
+}
+async function makeLiveApi() {
+  if (!window.supabase) await loadScript(CFG.SUPABASE_JS_URL);
+  const sb = window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_KEY, {
+    auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: 'pkce' }
+  });
+  let uid = null;
+  const ok = ({ data, error }) => { if (error) throw new Error(error.message || error.code || 'error'); return data; };
+  const rpc = (fn, args) => sb.rpc(fn, args || {}).then(ok);
+  const LIST_COLS = 'id,owner_id,kind,category,title,description,hours,mode,area,active,created_at,owner:profiles!listings_owner_fk(id,full_name,area,rating_sum,rating_count,exchanges_done)';
+  return {
+    demo: false,
+    async session() { const { data } = await sb.auth.getSession(); uid = data.session ? data.session.user.id : null; return data.session; },
+    onAuth(cb) { sb.auth.onAuthStateChange((ev, s) => { uid = s ? s.user.id : null; cb(ev, s); }); },
+    async sendCode(method, id) {
+      if (method === 'whatsapp') ok(await sb.auth.signInWithOtp({ phone: id, options: { channel: 'whatsapp', shouldCreateUser: true } }));
+      else ok(await sb.auth.signInWithOtp({ email: id, options: { shouldCreateUser: true, emailRedirectTo: location.origin + location.pathname } }));
+    },
+    async verifyCode(method, id, token) {
+      const d = ok(await sb.auth.verifyOtp(method === 'whatsapp' ? { phone: id, token, type: 'sms' } : { email: id, token, type: 'email' }));
+      uid = d.user ? d.user.id : uid; return d;
+    },
+    async signOut() { await sb.auth.signOut(); uid = null; },
+    async me() { const d = await rpc('get_my_profile'); return d; },
+    async welcomeHours() { const { data } = await sb.from('app_settings').select('welcome_hours').maybeSingle(); return data ? num(data.welcome_hours) : 3; },
+    async login() { const { data } = await sb.auth.getUser(); const u = data.user; return u ? (u.email || (u.phone ? '+' + String(u.phone).replace(/^\+/, '') : '')) : ''; },
+    saveProfile: p => rpc('save_profile', { p_full_name: p.full_name, p_phone: p.phone, p_area: p.area, p_bio: p.bio, p_skills: p.skills, p_lang: p.lang, p_agree: !!p.agree }),
+    async listings({ kind, category, q }) {
+      let qy = sb.from('listings').select(LIST_COLS).eq('active', true).eq('kind', kind).order('created_at', { ascending: false }).limit(100);
+      if (category && category !== 'all') qy = qy.eq('category', category);
+      const term = String(q || '').replace(/[%,()*\\]/g, ' ').trim();
+      if (term) qy = qy.or(`title.ilike.%${term}%,description.ilike.%${term}%`);
+      return ok(await qy);
+    },
+    async myListings() { return ok(await sb.from('listings').select(LIST_COLS).eq('owner_id', uid).order('created_at', { ascending: false })); },
+    async createListing(l) { return ok(await sb.from('listings').insert(l).select('id').single()); },
+    async setListingActive(id, active) { ok(await sb.from('listings').update({ active }).eq('id', id)); },
+    requestExchange: (id, note) => rpc('request_exchange', { p_listing: id, p_note: note || '' }),
+    respondExchange: (id, accept) => rpc('respond_exchange', { p_exchange: id, p_accept: accept }),
+    completeExchange: id => rpc('complete_exchange', { p_exchange: id }),
+    cancelExchange: id => rpc('cancel_exchange', { p_exchange: id }),
+    disputeExchange: (id, reason) => rpc('dispute_exchange', { p_exchange: id, p_reason: reason }),
+    contact: id => rpc('get_exchange_contact', { p_exchange: id }),
+    review: (id, stars, comment) => rpc('leave_review', { p_exchange: id, p_stars: stars, p_comment: comment || '' }),
+    report: (listingId, userId, reason) => rpc('report_content', { p_listing: listingId || null, p_user: userId || null, p_reason: reason }),
+    async myExchanges() {
+      return ok(await sb.from('exchanges')
+        .select('*,provider:profiles!exchanges_provider_fk(id,full_name),receiver:profiles!exchanges_receiver_fk(id,full_name)')
+        .or(`provider_id.eq.${uid},receiver_id.eq.${uid}`).order('created_at', { ascending: false }).limit(200));
+    },
+    async myReviewedIds() { return ok(await sb.from('reviews').select('exchange_id').eq('rater_id', uid)).map(r => r.exchange_id); },
+    async ledger() { return ok(await sb.from('ledger').select('*').eq('user_id', uid).order('created_at', { ascending: false }).limit(200)); },
+    adminMembers: status => rpc('admin_list_members', { p_status: status || null }),
+    adminSetStatus: (id, status) => rpc('admin_set_status', { p_user: id, p_status: status }),
+    adminAdjust: (id, delta, memo) => rpc('admin_adjust_hours', { p_user: id, p_delta: delta, p_memo: memo }),
+    adminDisputes: () => rpc('admin_list_disputes'),
+    adminResolve: (id, outcome) => rpc('admin_resolve_dispute', { p_exchange: id, p_outcome: outcome }),
+    adminReports: () => rpc('admin_list_reports'),
+    adminCloseReport: (id, hide) => rpc('admin_close_report', { p_report: id, p_hide_listing: !!hide }),
+    adminStats: () => rpc('admin_stats')
+  };
+}
+
+/* =========================================================================
+   5. DATA LAYER — DEMO (same rules as the database, stored in this browser)
+   ========================================================================= */
+function makeDemoApi() {
+  const KEY = 'sb_demo_db_v1', SKEY = 'sb_demo_session_v1';
+  const uuid = () => (crypto.randomUUID ? crypto.randomUUID() : 'id-' + Math.random().toString(36).slice(2) + Date.now());
+  const now = () => new Date().toISOString();
+  const ago = d => new Date(Date.now() - d * 864e5).toISOString();
+  function seed() {
+    const M = (id, full_name, area, skills, bio, rs, rc, ex) => ({ id, email: id + '@demo.local', full_name, phone: '+20 10' + Math.floor(10000000 + Math.random() * 89999999),
+      area, bio, skills, lang: 'ar', status: 'approved', is_admin: false, balance: 4, welcome_given: true, rating_sum: rs, rating_count: rc, exchanges_done: ex, created_at: ago(40), agreed_rules_at: ago(40) });
+    const ar = LANG === 'ar';
+    const members = [
+      M('mona', ar ? 'منى' : 'Mona', ar ? 'مدينة نصر' : 'Nasr City', ['languages','education'], ar ? 'مدرّسة إنجليزي من 12 سنة.' : 'English teacher for 12 years.', 24, 5, 6),
+      M('ahmed', ar ? 'أحمد' : 'Ahmed', ar ? 'المعادي' : 'Maadi', ['tech'], ar ? 'مهندس شبكات.' : 'Network engineer.', 14, 3, 3),
+      M('salwa', ar ? 'سلوى' : 'Salwa', ar ? 'أونلاين' : 'Online', ['career','paperwork'], ar ? 'محاسبة وبحب أساعد في الـCV.' : 'Accountant; I enjoy helping with CVs.', 10, 2, 2),
+      M('youssef', ar ? 'يوسف' : 'Youssef', ar ? 'الهرم' : 'Haram', ['education'], ar ? 'مدرّس علوم.' : 'Science teacher.', 9, 2, 2),
+      M('hala', ar ? 'هالة' : 'Hala', ar ? 'شبرا' : 'Shubra', ['home'], ar ? 'خياطة وتعديل هدوم.' : 'Tailoring and alterations.', 5, 1, 1),
+      M('samir', ar ? 'عم سمير' : 'Uncle Samir', ar ? 'شبرا' : 'Shubra', ['care'], ar ? 'موظف على المعاش.' : 'Retired civil servant.', 0, 0, 0),
+      M('dina', ar ? 'دينا' : 'Dina', ar ? 'الهرم' : 'Haram', ['creative'], ar ? 'بعمل حلويات في البيت.' : 'Home baker.', 0, 0, 0)
+    ];
+    const pending = M('karim', ar ? 'كريم' : 'Karim', ar ? 'الدقي' : 'Dokki', ['creative'], ar ? 'مصوّر فوتوغرافي.' : 'Photographer.', 0, 0, 0);
+    pending.status = 'pending'; pending.balance = 0; pending.welcome_given = false; pending.created_at = ago(1);
+    members.push(pending);
+    const L = (owner, kind, category, title, description, hours, mode, area, d) => ({ id: uuid(), owner_id: owner, kind, category, title, description, hours, mode, area, active: true, created_at: ago(d) });
+    const listings = ar ? [
+      L('mona', 'offer', 'languages', 'محادثة إنجليزي للمبتدئين', 'جلسة محادثة بسيطة تكسر حاجز الكلام. مناسبة للكبار.', 1, 'online', '', 1),
+      L('ahmed', 'offer', 'tech', 'تظبيط الراوتر واللابتوب', 'تسريع اللابتوب، تظبيط الواي فاي، وتثبيت البرامج.', 1, 'in_person', 'المعادي', 2),
+      L('salwa', 'offer', 'career', 'مراجعة CV وتدريب على الإنترفيو', 'نراجع الـCV سوا ونعمل إنترفيو تجريبي.', 2, 'online', '', 3),
+      L('youssef', 'offer', 'education', 'مذاكرة علوم لتالتة إعدادي', 'شرح وحل تمارين قبل الامتحانات.', 1, 'either', 'الهرم', 4),
+      L('hala', 'offer', 'home', 'تعديل وتقصير الهدوم', 'تقصير وتضييق وتصليح بسيط.', 1, 'in_person', 'شبرا', 5),
+      L('samir', 'request', 'tech', 'حد يعلّمني إنستاباي والبنك على الموبايل', 'محتاج حد صبور يشرحلي خطوة بخطوة.', 1, 'in_person', 'شبرا', 1),
+      L('dina', 'request', 'creative', 'تصميم لوجو بسيط لمشروع حلويات بيتي', 'لوجو بسيط ينفع للإنستجرام.', 2, 'online', '', 2),
+      L('mona', 'request', 'home', 'تركيب رفوف في المطبخ', 'رفين خشب، والأدوات موجودة.', 2, 'in_person', 'مدينة نصر', 3)
+    ] : [
+      L('mona', 'offer', 'languages', 'English conversation for beginners', 'A relaxed speaking session to break the fear of talking. Good for adults.', 1, 'online', '', 1),
+      L('ahmed', 'offer', 'tech', 'Fix your router and laptop', 'Speed up a laptop, set up Wi-Fi, install software.', 1, 'in_person', 'Maadi', 2),
+      L('salwa', 'offer', 'career', 'CV review and interview practice', 'We review your CV together and do a mock interview.', 2, 'online', '', 3),
+      L('youssef', 'offer', 'education', 'Science tutoring for grade 9', 'Explanations and practice before exams.', 1, 'either', 'Haram', 4),
+      L('hala', 'offer', 'home', 'Clothing alterations', 'Hemming, taking in and small repairs.', 1, 'in_person', 'Shubra', 5),
+      L('samir', 'request', 'tech', 'Teach me mobile banking and InstaPay', 'I need a patient person to explain step by step.', 1, 'in_person', 'Shubra', 1),
+      L('dina', 'request', 'creative', 'Simple logo for a home bakery', 'A simple logo that works on Instagram.', 2, 'online', '', 2),
+      L('mona', 'request', 'home', 'Put up kitchen shelves', 'Two wooden shelves; tools available.', 2, 'in_person', 'Nasr City', 3)
+    ];
+    return { profiles: members, listings, exchanges: [], ledger: [], reviews: [], reports: [], seq: 1 };
+  }
+  let db = store.get(KEY, null) || seed();
+  const save = () => store.set(KEY, db);
+  save();
+  let me = store.get(SKEY, null);
+  const fail = c => { throw new Error(c); };
+  const P = id => db.profiles.find(p => p.id === id);
+  const pub = p => p && ({ id: p.id, full_name: p.full_name, area: p.area, rating_sum: p.rating_sum, rating_count: p.rating_count, exchanges_done: p.exchanges_done });
+  const meP = () => P(me);
+  const approved = () => { const p = meP(); return p && p.status === 'approved'; };
+  const isAdmin = () => { const p = meP(); return p && p.is_admin && p.status === 'approved'; };
+  const led = (user_id, delta, reason, exchange_id, memo) => db.ledger.unshift({ id: db.seq++, user_id, delta, reason, exchange_id: exchange_id || null, memo: memo || '', created_at: now() });
+  const wait = (v) => new Promise(r => setTimeout(() => r(v), 120));
+  const clone = o => JSON.parse(JSON.stringify(o));
+  const withParties = e => Object.assign({}, e, { provider: pub(P(e.provider_id)), receiver: pub(P(e.receiver_id)) });
+  let listeners = [];
+  const api = {
+    demo: true,
+    async session() { return me ? { user: { id: me } } : null; },
+    onAuth(cb) { listeners.push(cb); },
+    async sendCode(method, id) { if (method === 'email' && !/^\S+@\S+\.\S+$/.test(id)) fail('email_invalid'); if (method === 'whatsapp' && !normPhone(id)) fail('phone_invalid'); return wait(); },
+    async verifyCode(method, id, token) {
+      if (String(token).trim() !== '123456') fail('code_invalid');
+      const key = method === 'whatsapp' ? normPhone(id) : id.toLowerCase();
+      let p = db.profiles.find(x => x.email === key);
+      if (!p) {
+        const first = !db.profiles.some(x => x.is_admin);
+        p = { id: uuid(), email: key, full_name: '', phone: method === 'whatsapp' ? key : '', area: '', bio: '', skills: [], lang: LANG, status: 'new', is_admin: first,
+          balance: 0, welcome_given: false, rating_sum: 0, rating_count: 0, exchanges_done: 0, created_at: now(), agreed_rules_at: null };
+        db.profiles.push(p); save();
+      }
+      me = p.id; store.set(SKEY, me); listeners.forEach(cb => cb('SIGNED_IN', { user: { id: me } }));
+      return wait({ user: { id: me } });
+    },
+    async signOut() { me = null; store.del(SKEY); listeners.forEach(cb => cb('SIGNED_OUT', null)); },
+    async me() { const p = meP(); return wait(p ? clone(p) : null); },
+    async login() { const p = meP(); return p ? p.email : ''; },
+    async welcomeHours() { return 3; },
+    async saveProfile(x) {
+      const p = meP(); if (!p) fail('not_authenticated');
+      if (String(x.full_name || '').trim().length < 2) fail('name_required');
+      if (!/^\+?[0-9 ]{8,16}$/.test(String(x.phone || ''))) fail('phone_invalid');
+      if (p.status === 'new' && !x.agree) fail('rules_not_accepted');
+      Object.assign(p, { full_name: x.full_name.trim().slice(0, 80), phone: x.phone.trim(), area: (x.area || '').trim().slice(0, 60), bio: (x.bio || '').trim().slice(0, 400),
+        skills: (x.skills || []).slice(0, 12), lang: x.lang || p.lang });
+      if (x.agree && !p.agreed_rules_at) p.agreed_rules_at = now();
+      if (p.status === 'new') p.status = 'pending';
+      save(); return wait(clone(p));
+    },
+    async listings({ kind, category, q }) {
+      if (!approved()) return [];
+      const term = String(q || '').trim().toLowerCase();
+      return wait(db.listings.filter(l => l.active && l.kind === kind && (!category || category === 'all' || l.category === category)
+        && (P(l.owner_id) || {}).status === 'approved'
+        && (!term || (l.title + ' ' + l.description).toLowerCase().includes(term)))
+        .sort((a, b) => b.created_at.localeCompare(a.created_at)).map(l => Object.assign({}, l, { owner: pub(P(l.owner_id)) })));
+    },
+    async myListings() { return wait(db.listings.filter(l => l.owner_id === me).sort((a, b) => b.created_at.localeCompare(a.created_at)).map(l => Object.assign({}, l, { owner: pub(meP()) }))); },
+    async createListing(l) {
+      if (!approved()) fail('not_approved');
+      if (String(l.title || '').trim().length < 4) fail('title_short');
+      if (num(l.hours) > 8) fail('hours_too_high');
+      if (db.listings.filter(x => x.owner_id === me && x.active).length >= 10) fail('too_many_listings');
+      const row = Object.assign({ id: uuid(), owner_id: me, active: true, created_at: now() }, l, { hours: num(l.hours) });
+      db.listings.push(row); save(); return wait({ id: row.id });
+    },
+    async setListingActive(id, active) { const l = db.listings.find(x => x.id === id && (x.owner_id === me || isAdmin())); if (!l) fail('forbidden'); l.active = active; save(); return wait(); },
+    async requestExchange(id, note) {
+      if (!approved()) fail('not_approved');
+      const l = db.listings.find(x => x.id === id && x.active); if (!l) fail('listing_not_found');
+      if (l.owner_id === me) fail('own_listing');
+      if (db.exchanges.some(e => e.listing_id === l.id && e.initiator_id === me && ['proposed','accepted','disputed'].includes(e.status))) fail('already_requested');
+      const provider = l.kind === 'offer' ? l.owner_id : me, receiver = l.kind === 'offer' ? me : l.owner_id;
+      if (receiver === me && meP().balance < l.hours) fail('insufficient_balance');
+      const e = { id: uuid(), listing_id: l.id, listing_title: l.title, listing_kind: l.kind, category: l.category, provider_id: provider, receiver_id: receiver,
+        initiator_id: me, hours: l.hours, note: String(note || '').slice(0, 300), status: 'proposed', dispute_reason: null, disputed_by: null, created_at: now(), accepted_at: null, closed_at: null };
+      db.exchanges.unshift(e); save();
+      // Demo: the other member replies on their own after a moment.
+      const other = l.owner_id;
+      setTimeout(() => {
+        const ex = db.exchanges.find(x => x.id === e.id);
+        if (!ex || ex.status !== 'proposed') return;
+        try { api._respondAs(other, ex.id, true); demoNotify(t('demo_auto_accept', { name: P(other).full_name })); } catch (err) { /* insufficient etc. */ }
+        if (ex.provider_id === me) setTimeout(() => {
+          const ex2 = db.exchanges.find(x => x.id === e.id);
+          if (!ex2 || ex2.status !== 'accepted') return;
+          api._completeAs(other, ex2.id); demoNotify(t('demo_auto_complete', { name: P(other).full_name, h: hrs(ex2.hours) }));
+        }, 4000);
+      }, 1800);
+      return wait(e.id);
+    },
+    _respondAs(who, id, accept) {
+      const e = db.exchanges.find(x => x.id === id); if (!e) fail('exchange_not_found');
+      if (e.status !== 'proposed') fail('invalid_state');
+      const other = e.initiator_id === e.provider_id ? e.receiver_id : e.provider_id;
+      if (who !== other) fail('forbidden');
+      if (!accept) { e.status = 'declined'; e.closed_at = now(); save(); return 'declined'; }
+      const r = P(e.receiver_id); if (r.balance < e.hours) fail('insufficient_balance');
+      r.balance = Math.round((r.balance - e.hours) * 10) / 10; led(r.id, -e.hours, 'escrow_hold', e.id, e.listing_title);
+      e.status = 'accepted'; e.accepted_at = now(); save(); return 'accepted';
+    },
+    _completeAs(who, id) {
+      const e = db.exchanges.find(x => x.id === id); if (!e) fail('exchange_not_found');
+      if (e.receiver_id !== who) fail('forbidden'); if (e.status !== 'accepted') fail('invalid_state');
+      const pv = P(e.provider_id), rc = P(e.receiver_id);
+      pv.balance = Math.round((pv.balance + e.hours) * 10) / 10; pv.exchanges_done++; rc.exchanges_done++;
+      led(pv.id, e.hours, 'earned', e.id, e.listing_title); e.status = 'completed'; e.closed_at = now(); save(); return 'completed';
+    },
+    async respondExchange(id, accept) { return wait(api._respondAs(me, id, accept)); },
+    async completeExchange(id) { return wait(api._completeAs(me, id)); },
+    async cancelExchange(id) {
+      const e = db.exchanges.find(x => x.id === id); if (!e) fail('exchange_not_found');
+      if (![e.provider_id, e.receiver_id].includes(me)) fail('forbidden');
+      if (e.status === 'proposed') { e.status = 'cancelled'; e.closed_at = now(); save(); return wait('cancelled'); }
+      if (e.status === 'accepted') {
+        if (me !== e.provider_id) fail('receiver_must_dispute');
+        const r = P(e.receiver_id); r.balance = Math.round((r.balance + e.hours) * 10) / 10; led(r.id, e.hours, 'escrow_refund', e.id, e.listing_title);
+        e.status = 'refunded'; e.closed_at = now(); save(); return wait('refunded');
+      }
+      fail('invalid_state');
+    },
+    async disputeExchange(id, reason) {
+      const e = db.exchanges.find(x => x.id === id); if (!e) fail('exchange_not_found');
+      if (![e.provider_id, e.receiver_id].includes(me)) fail('forbidden'); if (e.status !== 'accepted') fail('invalid_state');
+      if (String(reason || '').trim().length < 3) fail('reason_required');
+      e.status = 'disputed'; e.dispute_reason = reason.trim().slice(0, 500); e.disputed_by = me; save(); return wait('disputed');
+    },
+    async contact(id) {
+      const e = db.exchanges.find(x => x.id === id); if (!e) fail('exchange_not_found');
+      if (![e.provider_id, e.receiver_id].includes(me)) fail('forbidden');
+      if (!['accepted','disputed','completed'].includes(e.status)) fail('not_yet_accepted');
+      const o = P(me === e.provider_id ? e.receiver_id : e.provider_id); return wait({ full_name: o.full_name, phone: o.phone });
+    },
+    async review(id, stars, comment) {
+      const e = db.exchanges.find(x => x.id === id); if (!e) fail('exchange_not_found');
+      if (![e.provider_id, e.receiver_id].includes(me)) fail('forbidden'); if (e.status !== 'completed') fail('invalid_state');
+      if (db.reviews.some(r => r.exchange_id === id && r.rater_id === me)) fail('already_reviewed');
+      const ratee = me === e.provider_id ? e.receiver_id : e.provider_id;
+      db.reviews.push({ id: db.seq++, exchange_id: id, rater_id: me, ratee_id: ratee, stars, comment: comment || '', created_at: now() });
+      const rp = P(ratee); rp.rating_sum += stars; rp.rating_count++; save(); return wait('ok');
+    },
+    async report(listingId, userId, reason) {
+      if (String(reason || '').trim().length < 3) fail('reason_required');
+      db.reports.unshift({ id: db.seq++, reporter_id: me, listing_id: listingId, target_user: userId, reason: reason.trim(), resolved: false, created_at: now() }); save(); return wait('ok');
+    },
+    async myExchanges() { return wait(db.exchanges.filter(e => e.provider_id === me || e.receiver_id === me).map(withParties)); },
+    async myReviewedIds() { return db.reviews.filter(r => r.rater_id === me).map(r => r.exchange_id); },
+    async ledger() { return wait(db.ledger.filter(l => l.user_id === me)); },
+    async adminMembers(status) {
+      if (!isAdmin()) fail('forbidden');
+      const order = { pending: 0, new: 1, approved: 2, suspended: 3 };
+      return wait(clone(db.profiles.filter(p => !status || p.status === status).sort((a, b) => order[a.status] - order[b.status] || b.created_at.localeCompare(a.created_at))));
+    },
+    async adminSetStatus(id, status) {
+      if (!isAdmin()) fail('forbidden');
+      if (id === me && status !== 'approved') fail('cannot_change_self');
+      const p = P(id); p.status = status;
+      if (status === 'approved' && !p.welcome_given) { p.balance += 3; p.welcome_given = true; led(id, 3, 'welcome'); }
+      if (status === 'suspended') db.listings.forEach(l => { if (l.owner_id === id) l.active = false; });
+      save(); return wait(status);
+    },
+    async adminAdjust(id, delta, memo) {
+      if (!isAdmin()) fail('forbidden'); delta = num(delta);
+      if (!delta || Math.abs(delta) > 50) fail('delta_invalid'); if (String(memo || '').trim().length < 3) fail('reason_required');
+      const p = P(id); if (p.balance + delta < 0) fail('insufficient_balance');
+      p.balance = Math.round((p.balance + delta) * 10) / 10; led(id, delta, 'admin_adjust', null, memo.trim()); save(); return wait(p.balance);
+    },
+    async adminDisputes() {
+      if (!isAdmin()) fail('forbidden');
+      return wait(db.exchanges.filter(e => e.status === 'disputed').map(e => ({ id: e.id, listing_title: e.listing_title, hours: e.hours, dispute_reason: e.dispute_reason, created_at: e.created_at,
+        provider: { id: e.provider_id, full_name: P(e.provider_id).full_name, phone: P(e.provider_id).phone },
+        receiver: { id: e.receiver_id, full_name: P(e.receiver_id).full_name, phone: P(e.receiver_id).phone },
+        disputed_by: e.disputed_by === e.provider_id ? 'provider' : 'receiver' })));
+    },
+    async adminResolve(id, outcome) {
+      if (!isAdmin()) fail('forbidden');
+      const e = db.exchanges.find(x => x.id === id); if (!e || e.status !== 'disputed') fail('invalid_state');
+      if (outcome === 'pay_provider') { const pv = P(e.provider_id); pv.balance += e.hours; pv.exchanges_done++; P(e.receiver_id).exchanges_done++; led(pv.id, e.hours, 'earned', e.id, e.listing_title); e.status = 'completed'; }
+      else { const r = P(e.receiver_id); r.balance += e.hours; led(r.id, e.hours, 'escrow_refund', e.id, e.listing_title); e.status = 'refunded'; }
+      e.closed_at = now(); save(); return wait(e.status);
+    },
+    async adminReports() {
+      if (!isAdmin()) fail('forbidden');
+      return wait(db.reports.filter(r => !r.resolved).map(r => { const l = db.listings.find(x => x.id === r.listing_id); const tp = P(r.target_user);
+        return { id: r.id, reason: r.reason, created_at: r.created_at, reporter: (P(r.reporter_id) || {}).full_name, listing_id: r.listing_id, listing_title: l ? l.title : null, target_user: r.target_user, target_name: tp ? tp.full_name : null }; }));
+    },
+    async adminCloseReport(id, hide) {
+      if (!isAdmin()) fail('forbidden'); const r = db.reports.find(x => x.id === id); if (!r) fail('report_not_found'); r.resolved = true;
+      if (hide && r.listing_id) { const l = db.listings.find(x => x.id === r.listing_id); if (l) l.active = false; }
+      save(); return wait('ok');
+    },
+    async adminStats() {
+      if (!isAdmin()) fail('forbidden'); const E = db.exchanges;
+      return wait({ members_approved: db.profiles.filter(p => p.status === 'approved').length, members_pending: db.profiles.filter(p => p.status === 'pending').length,
+        listings_active: db.listings.filter(l => l.active).length, exchanges_completed: E.filter(e => e.status === 'completed').length,
+        hours_exchanged: E.filter(e => e.status === 'completed').reduce((s, e) => s + e.hours, 0), exchanges_open: E.filter(e => ['proposed','accepted'].includes(e.status)).length,
+        disputes_open: E.filter(e => e.status === 'disputed').length, reports_open: db.reports.filter(r => !r.resolved).length });
+    },
+    demoApproveMe() { const p = meP(); if (p) { p.status = 'approved'; if (!p.welcome_given) { p.balance += 3; p.welcome_given = true; led(p.id, 3, 'welcome'); } save(); } },
+    demoReset() { store.del(KEY); store.del(SKEY); }
+  };
+  return api;
+}
+
+/* =========================================================================
+   6. STATE + ROUTER
+   ========================================================================= */
+let API = null;
+const S = {
+  booting: true, session: null, me: null, email: '',
+  authId: store.get('sb_auth_id', ''), authStep: store.get('sb_auth_id', '') ? 'code' : 'email',
+  authMethod: METHODS.includes(store.get('sb_auth_method', '')) ? store.get('sb_auth_method', '') : METHODS[0],
+  kind: 'offer', cat: 'all', q: '', listings: [], listingsLoaded: false,
+  exchanges: [], reviewed: new Set(), exTab: 'active', ledger: [], myListings: [],
+  adminTab: 'overview', adminFilter: 'pending', admin: {}, busy: false, welcome: 3
+};
+const route = () => {
+  const h = location.hash.replace(/^#\/?/, '');
+  const [r, sub] = h.split('/');
+  return { r: r || 'browse', sub: sub || '' };
+};
+const go = path => { if (location.hash !== '#/' + path) location.hash = '#/' + path; else onRoute(); };
+
+function toast(msg, isErr) {
+  const el = document.getElementById('toast');
+  el.innerHTML = `<div class="t${isErr ? ' err' : ''}">${esc(msg)}</div>`;
+  clearTimeout(toast._t); toast._t = setTimeout(() => { el.innerHTML = ''; }, isErr ? 6000 : 3500);
+}
+function demoNotify(msg) { toast(msg); refreshAll().then(render); }
+
+const dlg = document.getElementById('dlg');
+let dlgResolve = null;
+function openDialog(html) {
+  return new Promise(res => {
+    dlgResolve = res;
+    dlg.innerHTML = `<form method="dialog" class="dlg" data-dlg>${html}</form>`;
+    if (!dlg.open) dlg.showModal();
+    const f = dlg.querySelector('input:not([type=radio]),textarea,select'); if (f) f.focus();
+  });
+}
+function closeDialog(val) { if (dlg.open) dlg.close(); const r = dlgResolve; dlgResolve = null; if (r) r(val); }
+dlg.addEventListener('close', () => { if (dlgResolve) { const r = dlgResolve; dlgResolve = null; r(null); } });
+dlg.addEventListener('click', e => { if (e.target === dlg) closeDialog(null); });
+dlg.addEventListener('submit', e => {
+  e.preventDefault();
+  const btn = e.submitter; if (!btn || btn.value === 'cancel') return closeDialog(null);
+  const data = Object.fromEntries(new FormData(e.target).entries()); data._btn = btn.value; closeDialog(data);
+});
+async function confirmBox(title, body, okLabel, danger) {
+  const r = await openDialog(`<h2 id="dlg-title">${esc(title)}</h2>${body ? `<p>${esc(body)}</p>` : ''}
+    <div class="row" style="justify-content:flex-end"><button class="btn plain" value="cancel">${t('cancel')}</button>
+    <button class="btn ${danger ? 'danger' : ''}" value="ok">${esc(okLabel || t('confirm'))}</button></div>`);
+  return !!r;
+}
+async function promptBox(title, label, multiline, okLabel) {
+  const r = await openDialog(`<h2 id="dlg-title">${esc(title)}</h2><div class="field"><label class="lbl" for="pb">${esc(label)}</label>
+    ${multiline ? '<textarea class="inp" id="pb" name="v" maxlength="500" required></textarea>' : '<input class="inp" id="pb" name="v" required maxlength="200">'}</div>
+    <div class="row" style="justify-content:flex-end"><button class="btn plain" value="cancel" formnovalidate>${t('cancel')}</button><button class="btn" value="ok">${esc(okLabel || t('send'))}</button></div>`);
+  return r ? String(r.v || '').trim() : null;
+}
+
+async function run(fn, okMsg) {
+  if (S.busy) return;
+  S.busy = true; document.body.style.cursor = 'progress';
+  try { const r = await fn(); if (okMsg) toast(okMsg); return r; }
+  catch (e) { toast(errText(e), true); throw e; }
+  finally { S.busy = false; document.body.style.cursor = ''; }
+}
+
+async function refreshMe() { S.me = await API.me(); }
+async function refreshExchanges() {
+  if (!S.me || S.me.status !== 'approved') return;
+  const [ex, rv] = await Promise.all([API.myExchanges(), API.myReviewedIds()]);
+  S.exchanges = ex || []; S.reviewed = new Set(rv || []);
+}
+async function refreshAll() { try { await refreshMe(); await refreshExchanges(); } catch (e) { console.warn(e); } }
+
+const needsAction = () => S.exchanges.filter(e => {
+  const me = S.me && S.me.id; if (!me) return false;
+  const other = e.initiator_id === e.provider_id ? e.receiver_id : e.provider_id;
+  return (e.status === 'proposed' && other === me) || (e.status === 'accepted' && e.receiver_id === me);
+}).length;
+
+/* =========================================================================
+   7. VIEWS
+   ========================================================================= */
+const demoBar = () => DEMO ? `<div class="demo-bar">${t('demo_banner')} <button type="button" data-act="demoReset">${t('demo_reset')}</button></div>` : '';
+const langBtn = () => `<button class="iconbtn" type="button" data-act="lang" aria-label="${esc(t('language'))}: ${esc(t('other_lang'))}" lang="${LANG === 'ar' ? 'en' : 'ar'}">${t('other_lang_short')}</button>`;
+
+function header(showBalance) {
+  return `${demoBar()}<header class="top"><div class="wrap">
+    <a class="brand" href="#/browse">${icons.logoSm}<span>${esc(appName())}</span></a>
+    <div class="row">${showBalance && S.me ? `<a class="bal-pill" href="#/wallet" aria-label="${esc(t('balance'))}: ${esc(hrs(S.me.balance))}">${icons.glass.replace('width="22" height="22"', 'width="16" height="16"')}<span aria-hidden="true">${esc(num(S.me.balance))}</span></a>` : ''}
+    <a class="iconbtn" href="#/help" aria-label="${esc(t('help'))}">${icons.help}</a>${langBtn()}</div></div></header>`;
+}
+function nav(cur) {
+  const n = needsAction();
+  const item = (r, ic, label, extra) => `<a href="#/${r}" ${cur === r ? 'aria-current="page"' : ''} ${extra || ''}>${ic}<span>${esc(label)}</span>${r === 'exchanges' && n ? `<span class="dot" aria-label="${n}">${n}</span>` : ''}</a>`;
+  return `<nav class="nav" aria-label="Main"><div class="inner">
+    ${item('browse', icons.home, t('nav_browse'))}${item('exchanges', icons.swap, t('nav_exchanges'))}
+    <a href="#/new" class="plus" ${cur === 'new' ? 'aria-current="page"' : ''}><span class="pl">${icons.plus}</span><span>${esc(t('nav_new'))}</span></a>
+    ${item('wallet', icons.glass, t('nav_wallet'))}${item('profile', icons.user, t('nav_profile'))}</div></nav>`;
+}
+
+function viewAuth() {
+  const steps = [1, 2, 3].map(i => `<li><span class="n">${i}</span><div><b>${esc(t('how' + i + '_t'))}</b><p class="muted small">${esc(t('how' + i + '_d'))}</p></div></li>`).join('');
+  const wa = S.authMethod === 'whatsapp';
+  const tabs = METHODS.length > 1 && S.authStep !== 'code'
+    ? `<div class="seg" role="group" aria-label="${esc(t('signin_with'))}">${METHODS.map(m => `<button type="button" data-act="authMethod" data-m="${m}" aria-pressed="${S.authMethod === m}">${t('method_' + m)}</button>`).join('')}</div>` : '';
+  const form = S.authStep === 'code'
+    ? `<form class="card stack" data-form="verify" novalidate>
+        <p class="small">${esc(wa ? t('code_sent_wa', { phone: '\u0001' }) : t('code_sent', { email: '\u0001' })).replace('\u0001', `<bdi dir="ltr">${esc(S.authId)}</bdi>`)}</p>
+        <div class="field"><label class="lbl" for="code">${t('code_label')}</label>
+        <input class="inp ltr" id="code" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="10" required></div>
+        <button class="btn block" type="submit">${t('verify')}</button>
+        <div class="row between wrap-row"><button class="linkbtn" type="button" data-act="resend">${t('resend')}</button>
+        <button class="linkbtn muted" type="button" data-act="changeEmail">${wa ? t('change_phone') : t('change_email')}</button></div>
+        <p class="xs muted">${DEMO ? t('demo_code_hint') : (wa ? t('check_wa') : t('check_spam'))}</p></form>`
+    : wa
+    ? `<form class="card stack" data-form="sendCode" novalidate>${tabs}
+        <div class="field"><label class="lbl" for="phone">${t('wa_label')}</label>
+        <input class="inp ltr" id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="${esc(t('wa_ph'))}" value="${esc(S.authMethod === 'whatsapp' ? S.authId : '')}" required>
+        <p class="hint">${esc(t('wa_hint'))}</p></div>
+        <button class="btn block" type="submit">${t('send_wa')}</button>
+        ${DEMO ? `<p class="xs muted">${t('demo_code_hint')}</p>` : ''}</form>`
+    : `<form class="card stack" data-form="sendCode" novalidate>${tabs}
+        <div class="field"><label class="lbl" for="email">${t('email_label')}</label>
+        <input class="inp ltr" id="email" name="email" type="email" autocomplete="email" placeholder="${esc(t('email_ph'))}" value="${esc(S.authMethod === 'email' ? S.authId : '')}" required></div>
+        <button class="btn block" type="submit">${t('send_code')}</button>
+        ${DEMO ? `<p class="xs muted">${t('demo_code_hint')}</p>` : ''}</form>`;
+  return `${header(false)}<main class="wrap stack-lg" style="padding-bottom:40px">
+    <section class="hero stack">${icons.logo}<h1>${esc(t('tagline'))}</h1><p class="muted">${esc(t('hero_sub'))}</p></section>
+    ${form}
+    <section class="stack"><h2>${t('how_title')}</h2><ol class="steps">${steps}</ol></section>
+    <p class="small"><a href="#/help">${t('help')}</a></p></main>`;
+}
+
+function profileForm(isEdit) {
+  const p = S.me || {};
+  const skills = CATS.map(c => `<label class="chk"><input type="checkbox" name="skills" value="${c}" ${(p.skills || []).includes(c) ? 'checked' : ''}><span>${esc(catLabel(c))}</span></label>`).join('');
+  return `<form class="stack" data-form="profile" novalidate>
+    <div class="field"><label class="lbl" for="pf-name">${t('f_name')}</label><input class="inp" id="pf-name" name="full_name" maxlength="80" autocomplete="name" value="${esc(p.full_name)}" required></div>
+    <div class="field"><label class="lbl" for="pf-phone">${t('f_phone')}</label><input class="inp ltr" id="pf-phone" name="phone" type="tel" inputmode="tel" maxlength="16" autocomplete="tel" placeholder="+20 10 1234 5678" value="${esc(p.phone)}" required>
+      <p class="hint">${esc(t('f_phone_hint'))}</p></div>
+    <div class="field"><label class="lbl" for="pf-area">${t('f_area')}</label><input class="inp" id="pf-area" name="area" maxlength="60" placeholder="${esc(t('f_area_ph'))}" value="${esc(p.area)}"></div>
+    <fieldset class="field" style="border:0;padding:0;margin:0"><legend class="lbl">${t('f_skills')}</legend><div class="chips">${skills}</div><p class="hint">${esc(t('f_skills_hint'))}</p></fieldset>
+    <div class="field"><label class="lbl" for="pf-bio">${t('f_bio')}</label><textarea class="inp" id="pf-bio" name="bio" maxlength="400" placeholder="${esc(t('f_bio_ph'))}">${esc(p.bio)}</textarea></div>
+    ${!p.agreed_rules_at ? `<label class="row" style="align-items:flex-start;gap:10px"><input type="checkbox" name="agree" value="1" style="width:22px;height:22px;margin-top:2px" required><span class="small">${t('f_agree')}</span></label>` : ''}
+    <div class="row wrap-row"><button class="btn block" type="submit">${isEdit ? t('save') : t('join')}</button></div>
+    ${isEdit ? `<a class="btn plain block" href="#/profile">${t('cancel')}</a>` : ''}</form>`;
+}
+function viewOnboarding() {
+  return `${header(false)}<main class="wrap stack-lg" style="padding:24px 16px 40px"><div class="stack"><h1>${t('onb_title')}</h1><p class="muted">${esc(t('onb_sub'))}</p></div>
+    ${profileForm(false)}<button class="linkbtn muted" type="button" data-act="logout">${t('logout')}</button></main>`;
+}
+function viewPending() {
+  if (route().sub === 'edit') return `${header(false)}<main class="wrap stack-lg" style="padding:24px 16px 40px"><h1>${t('edit_title')}</h1>${profileForm(true).replace('href="#/profile"', 'href="#/pending"')}</main>`;
+  const next = t('pending_next').map(s => `<li>${esc(s.replace('{hours}', hrs(S.welcome)))}</li>`).join('');
+  return `${header(false)}<main class="wrap stack-lg" style="padding:32px 16px 40px">
+    <div class="card stack"><h1>${t('pending_title')}</h1><p class="muted">${esc(t('pending_sub'))}</p><ol class="stack small" style="margin:0;padding-inline-start:20px">${next}</ol></div>
+    <div class="stack"><a class="btn ghost block" href="#/pending/edit">${t('edit_profile')}</a><button class="btn plain block" type="button" data-act="refreshMe">${t('refresh')}</button>
+    ${DEMO ? `<button class="btn block" type="button" data-act="demoApprove">${t('demo_approve')}</button>` : ''}
+    ${supportLinks()}<button class="linkbtn muted" type="button" data-act="logout">${t('logout')}</button></div></main>`;
+}
+function viewSuspended() {
+  return `${header(false)}<main class="wrap stack-lg" style="padding:32px 16px"><div class="card stack"><h1>${t('suspended_title')}</h1><p class="muted">${esc(t('suspended_sub'))}</p>${supportLinks()}</div>
+    <button class="linkbtn muted" type="button" data-act="logout">${t('logout')}</button></main>`;
+}
+function supportLinks() {
+  const a = [];
+  if (CFG.SUPPORT_WHATSAPP) a.push(`<a class="btn soft" href="https://wa.me/${esc(waNumber(CFG.SUPPORT_WHATSAPP))}" target="_blank" rel="noopener">${t('whatsapp')}</a>`);
+  if (CFG.SUPPORT_EMAIL) a.push(`<a class="btn soft" href="mailto:${esc(CFG.SUPPORT_EMAIL)}">${esc(CFG.SUPPORT_EMAIL)}</a>`);
+  return a.length ? `<div class="stack"><b class="small">${t('support')}</b><div class="row wrap-row">${a.join('')}</div></div>` : '';
+}
+
+function listingCard(l, mine) {
+  const o = l.owner || {};
+  const action = mine ? `<span class="badge teal">${t('your_listing')}</span>`
+    : `<button class="btn sm" type="button" data-act="startExchange" data-id="${esc(l.id)}">${l.kind === 'offer' ? t('request_service') : t('offer_help')}</button>`;
+  return `<article class="card stack" style="gap:10px">
+    <div class="row between"><span class="badge">${esc(catLabel(l.category))}</span><span class="hours">${esc(l.kind === 'offer' ? t('costs', { h: hrs(l.hours) }) : t('earns', { h: hrs(l.hours) }))}</span></div>
+    <h3>${esc(l.title)}</h3>${l.description ? `<p class="desc">${esc(l.description)}</p>` : ''}
+    <p class="xs muted">${esc(modeLabel(l.mode))}${l.area ? ' · ' + esc(l.area) : ''}</p>
+    <div class="row between wrap-row" style="gap:10px"><div class="row" style="min-width:0"><span class="avatar" aria-hidden="true">${initial(o.full_name)}</span>
+      <div style="min-width:0"><div class="small" style="font-weight:600">${esc(o.full_name)}</div><div class="xs muted">${esc(rating(o))}${o.exchanges_done ? ' · ' + esc(t('exchanges_n', { n: o.exchanges_done })) : ''}</div></div></div>
+      <div class="row">${mine ? '' : `<button class="linkbtn muted" type="button" data-act="reportListing" data-id="${esc(l.id)}">${t('report')}</button>`}${action}</div></div>
+  </article>`;
+}
+function viewBrowse() {
+  const chips = ['all'].concat(CATS).map(c => `<button class="chip" type="button" data-act="cat" data-cat="${c}" aria-pressed="${S.cat === c}">${esc(c === 'all' ? t('all') : catLabel(c))}</button>`).join('');
+  const list = !S.listingsLoaded ? '<div class="spinner" role="progressbar" aria-label="Loading"></div>'
+    : S.listings.length ? S.listings.map(l => listingCard(l, l.owner_id === S.me.id)).join('')
+    : `<div class="empty stack"><p>${t(S.kind === 'offer' ? 'empty_offers' : 'empty_requests')}</p><a class="btn ghost" href="#/new?${S.kind}">${t('post_first')}</a></div>`;
+  return `<main class="wrap stack app-pad" style="padding-top:16px">
+    <div class="seg" role="group" aria-label="${esc(t('nav_browse'))}"><button type="button" data-act="kind" data-kind="offer" aria-pressed="${S.kind === 'offer'}">${t('offers')}</button>
+    <button type="button" data-act="kind" data-kind="request" aria-pressed="${S.kind === 'request'}">${t('requests')}</button></div>
+    <form data-form="search" role="search" class="row"><label class="sr-only" for="q">${t('search')}</label>
+      <input class="inp" id="q" name="q" type="search" placeholder="${esc(t('search_ph'))}" value="${esc(S.q)}"><button class="btn plain" type="submit">${t('search')}</button></form>
+    <div class="chips scroll">${chips}</div>
+    <section class="stack" aria-live="polite">${list}</section></main>`;
+}
+
+function viewNew() {
+  const pre = location.hash.includes('?request') ? 'request' : 'offer';
+  const cats = CATS.map(c => `<option value="${c}">${esc(catLabel(c))}</option>`).join('');
+  const hours = HOURS_OPTS.map(h => `<option value="${h}" ${h === 1 ? 'selected' : ''}>${esc(hrs(h))}</option>`).join('');
+  return `<main class="wrap stack-lg app-pad" style="padding-top:20px"><div class="stack"><h1>${t('new_title')}</h1><p class="muted">${esc(t('new_sub'))}</p></div>
+  <form class="stack" data-form="newListing" novalidate>
+    <fieldset style="border:0;padding:0;margin:0"><legend class="sr-only">${t('new_title')}</legend><div class="seg">
+      <label><input type="radio" name="kind" value="offer" ${pre === 'offer' ? 'checked' : ''}>${t('kind_offer')}</label>
+      <label><input type="radio" name="kind" value="request" ${pre === 'request' ? 'checked' : ''}>${t('kind_request')}</label></div></fieldset>
+    <div class="field"><label class="lbl" for="nl-cat">${t('f_category')}</label><select class="inp" id="nl-cat" name="category">${cats}</select></div>
+    <div class="field"><label class="lbl" for="nl-title">${t('f_title')}</label><input class="inp" id="nl-title" name="title" minlength="4" maxlength="90" placeholder="${esc(t('f_title_ph'))}" required></div>
+    <div class="field"><label class="lbl" for="nl-desc">${t('f_desc')}</label><textarea class="inp" id="nl-desc" name="description" maxlength="600" placeholder="${esc(t('f_desc_ph'))}"></textarea></div>
+    <div class="row" style="gap:12px;align-items:flex-start">
+      <div class="field" style="flex:1"><label class="lbl" for="nl-hours">${t('f_hours')}</label><select class="inp" id="nl-hours" name="hours">${hours}</select></div>
+      <div class="field" style="flex:1"><label class="lbl" for="nl-mode">${t('f_mode')}</label><select class="inp" id="nl-mode" name="mode">
+        <option value="online">${t('mode_online')}</option><option value="in_person">${t('mode_in_person')}</option><option value="either">${t('mode_either')}</option></select></div></div>
+    <div class="field"><label class="lbl" for="nl-area">${t('f_area_listing')}</label><input class="inp" id="nl-area" name="area" maxlength="60" value="${esc(S.me.area || '')}"></div>
+    <div class="notice"><b>${t('not_allowed_title')}:</b> ${esc(t('not_allowed_short'))} <a href="#/help">${t('help')}</a></div>
+    <button class="btn block" type="submit">${t('publish')}</button></form></main>`;
+}
+
+function exchangeCard(e) {
+  const me = S.me.id, iAmProvider = e.provider_id === me, iAmReceiver = e.receiver_id === me;
+  const other = iAmProvider ? e.receiver : e.provider; const otherName = (other && other.full_name) || '—';
+  const counterparty = e.initiator_id === e.provider_id ? e.receiver_id : e.provider_id;
+  const stCls = { proposed: 'amber', accepted: 'teal', completed: 'teal', disputed: 'red' }[e.status] || 'gray';
+  const H = hrs(e.hours); const id = esc(e.id);
+  let hint = '', acts = [];
+  if (e.status === 'proposed') {
+    if (counterparty === me) {
+      hint = iAmReceiver ? t('hint_incoming_receive', { name: otherName, h: H }) : t('hint_incoming_provide', { name: otherName, h: H });
+      acts.push(`<button class="btn sm" data-act="exAccept" data-id="${id}">${t('accept')}</button>`, `<button class="btn sm plain" data-act="exDecline" data-id="${id}">${t('decline')}</button>`);
+    } else { hint = t('hint_wait', { name: otherName }); acts.push(`<button class="btn sm plain" data-act="exCancel" data-id="${id}">${t('cancel_request')}</button>`); }
+  } else if (e.status === 'accepted') {
+    hint = iAmReceiver ? t('hint_acc_receiver', { name: otherName }) : t('hint_acc_provider', { name: otherName });
+    acts.push(`<button class="btn sm soft" data-act="exContact" data-id="${id}">${t('contact')}</button>`);
+    if (iAmReceiver) acts.push(`<button class="btn sm" data-act="exComplete" data-id="${id}">${t('confirm_done')}</button>`);
+    else acts.push(`<button class="btn sm plain" data-act="exRefund" data-id="${id}">${t('cancel_refund')}</button>`);
+    acts.push(`<button class="btn sm danger" data-act="exDispute" data-id="${id}">${t('report_problem')}</button>`);
+  } else if (e.status === 'disputed') {
+    hint = t('hint_disputed'); acts.push(`<button class="btn sm soft" data-act="exContact" data-id="${id}">${t('contact')}</button>`);
+  } else if (e.status === 'completed') {
+    hint = t('hint_completed');
+    acts.push(S.reviewed.has(e.id) ? `<span class="badge teal">${t('rated')}</span>` : `<button class="btn sm ghost" data-act="exReview" data-id="${id}">${t('rate')}</button>`);
+  }
+  return `<article class="card stack" style="gap:8px">
+    <div class="row between"><span class="badge ${stCls}">${t('st_' + e.status)}</span><span class="plus ${iAmProvider ? 'pos' : 'neg'}">${iAmProvider ? '+' : '−'}${esc(H)}</span></div>
+    <h3>${esc(e.listing_title)}</h3>
+    <p class="small muted">${esc(iAmReceiver ? t('role_receive', { name: otherName }) : t('role_provide', { name: otherName }))} · ${esc(fmtDate(e.created_at))}</p>
+    ${e.note ? `<p class="small" style="background:#F6F3EE;border-radius:10px;padding:8px 10px">“${esc(e.note)}”</p>` : ''}
+    ${hint ? `<p class="small">${esc(hint)}</p>` : ''}
+    ${acts.length ? `<div class="row wrap-row">${acts.join('')}</div>` : ''}</article>`;
+}
+function viewExchanges() {
+  const active = ['proposed','accepted','disputed'];
+  const rows = S.exchanges.filter(e => S.exTab === 'active' ? active.includes(e.status) : !active.includes(e.status));
+  return `<main class="wrap stack app-pad" style="padding-top:20px"><h1>${t('ex_title')}</h1>
+    <div class="seg"><button type="button" data-act="exTab" data-tab="active" aria-pressed="${S.exTab === 'active'}">${t('ex_active')}</button>
+    <button type="button" data-act="exTab" data-tab="history" aria-pressed="${S.exTab === 'history'}">${t('ex_history')}</button></div>
+    <section class="stack">${rows.length ? rows.map(exchangeCard).join('') : `<div class="empty stack"><p>${t('ex_empty')}</p><a class="btn ghost" href="#/browse">${t('ex_empty_cta')}</a></div>`}</section></main>`;
+}
+
+function viewWallet() {
+  const me = S.me.id;
+  const held = S.exchanges.filter(e => e.status === 'accepted' || e.status === 'disputed').filter(e => e.receiver_id === me).reduce((s, e) => s + num(e.hours), 0);
+  const earned = S.ledger.filter(l => l.reason === 'earned').reduce((s, l) => s + num(l.delta), 0);
+  const rows = S.ledger.map(l => `<div><div><div class="small">${esc(t('r_' + l.reason, { memo: l.memo }))}</div><div class="xs muted">${esc(fmtDate(l.created_at))}</div></div>
+    <span class="plus ${num(l.delta) >= 0 ? 'pos' : 'neg'}" style="white-space:nowrap">${num(l.delta) >= 0 ? '+' : '−'}${esc(hrs(Math.abs(num(l.delta))))}</span></div>`).join('');
+  return `<main class="wrap stack-lg app-pad" style="padding-top:20px"><h1>${t('wallet_title')}</h1>
+    <div class="balance-card stack" style="gap:4px"><span class="small">${t('balance')}</span><span><span class="big">${esc(num(S.me.balance))}</span> <span>${t('hours_unit')}</span></span><span class="small">${esc(t('wallet_rule'))}</span></div>
+    <div class="stat-grid"><div class="stat"><span class="xs muted">${t('held')}</span><b>${esc(hrs(held))}</b></div><div class="stat"><span class="xs muted">${t('earned_total')}</span><b>${esc(hrs(earned))}</b></div></div>
+    <section class="stack"><h2>${t('history')}</h2><div class="card list-rows" style="padding:4px 16px">${rows || `<p class="empty">${t('ledger_empty')}</p>`}</div></section></main>`;
+}
+
+function viewProfile() {
+  if (route().sub === 'edit') return `<main class="wrap stack-lg app-pad" style="padding-top:20px"><h1>${t('edit_title')}</h1>${profileForm(true)}</main>`;
+  const p = S.me;
+  const skills = (p.skills || []).map(c => `<span class="badge teal">${esc(catLabel(c))}</span>`).join(' ');
+  const mine = S.myListings.map(l => `<div class="card row between" style="gap:10px"><div style="min-width:0"><div class="small" style="font-weight:600">${esc(l.title)}</div>
+      <div class="xs muted">${esc(t(l.kind === 'offer' ? 'offers' : 'requests'))} · ${esc(hrs(l.hours))}${l.active ? '' : ' · ' + t('hidden')}</div></div>
+      <button class="btn sm plain" data-act="toggleListing" data-id="${esc(l.id)}" data-active="${l.active ? 1 : 0}">${l.active ? t('hide') : t('show')}</button></div>`).join('');
+  return `<main class="wrap stack-lg app-pad" style="padding-top:20px">
+    <div class="card row" style="gap:14px"><span class="avatar lg" aria-hidden="true">${initial(p.full_name)}</span><div class="stack" style="gap:2px;min-width:0">
+      <h1 style="font-size:22px">${esc(p.full_name)}</h1><span class="small muted">${esc(p.area)}</span><span class="small">${esc(rating(p))} · ${esc(t('exchanges_n', { n: p.exchanges_done || 0 }))}</span>
+      <span class="xs muted">${esc(t('member_since', { d: fmtDate(p.created_at) }))}${p.is_admin ? ' · ' + t('coordinator') : ''}</span></div></div>
+    ${skills ? `<div class="row wrap-row">${skills}</div>` : ''}${p.bio ? `<p class="small">${esc(p.bio)}</p>` : ''}
+    <div class="row wrap-row"><a class="btn ghost" href="#/profile/edit">${t('edit_profile')}</a>${p.is_admin ? `<a class="btn" href="#/admin">${t('admin')}</a>` : ''}</div>
+    <section class="stack"><h2>${t('my_listings')}</h2>${mine || `<p class="muted small">${t('no_listings')}</p>`}</section>
+    <section class="stack"><h2>${t('settings')}</h2>
+      <div class="card stack"><div class="row between"><span>${t('language')}</span>${langBtn()}</div>
+      <div class="row between"><span>${t('login_label')}</span><span class="small muted ltr">${esc(S.email)}</span></div>
+      <div class="row between"><span>${t('phone')}</span><span class="small muted ltr">${esc(p.phone)}</span></div></div>
+      <a class="btn plain block" href="#/help">${t('help')}</a>${supportLinks()}
+      <button class="btn danger block" type="button" data-act="logout">${t('logout')}</button></section></main>`;
+}
+
+function viewAdmin() {
+  if (!S.me.is_admin) return viewBrowse();
+  const tabs = ['overview','members','disputes','reports'].map(k => `<button type="button" data-act="adminTab" data-tab="${k}" aria-pressed="${S.adminTab === k}">${t('tab_' + k)}</button>`).join('');
+  const A = S.admin; let body = '<div class="spinner" role="progressbar" aria-label="Loading"></div>';
+  if (S.adminTab === 'overview' && A.stats) {
+    const keys = ['members_approved','members_pending','listings_active','exchanges_completed','hours_exchanged','exchanges_open','disputes_open','reports_open'];
+    body = `<div class="stat-grid">${keys.map(k => `<div class="stat"><span class="xs muted">${t('s_' + k)}</span><b>${esc(k === 'hours_exchanged' ? hrs(A.stats[k]) : A.stats[k])}</b></div>`).join('')}</div>`;
+  } else if (S.adminTab === 'members' && A.members) {
+    const f = ['pending','approved','suspended','new','all'].map(s => `<button class="chip" type="button" data-act="adminFilter" data-f="${s}" aria-pressed="${S.adminFilter === s}">${t('f_status_' + s)}</button>`).join('');
+    const rows = A.members.map(m => {
+      const id = esc(m.id); const acts = [];
+      if (m.status === 'pending' || m.status === 'new') acts.push(`<button class="btn sm" data-act="admSet" data-id="${id}" data-s="approved">${t('approve')}</button>`);
+      if (m.status === 'suspended') acts.push(`<button class="btn sm" data-act="admSet" data-id="${id}" data-s="approved">${t('reinstate')}</button>`);
+      if (m.status !== 'suspended' && m.id !== S.me.id) acts.push(`<button class="btn sm danger" data-act="admSet" data-id="${id}" data-s="suspended" data-name="${esc(m.full_name)}">${t('suspend')}</button>`);
+      if (m.status === 'approved') acts.push(`<button class="btn sm plain" data-act="admAdjust" data-id="${id}">${t('adjust_hours')}</button>`);
+      return `<article class="card stack" style="gap:6px"><div class="row between"><b>${esc(m.full_name || '—')}</b><span class="badge ${m.status === 'pending' ? 'amber' : m.status === 'approved' ? 'teal' : m.status === 'suspended' ? 'red' : 'gray'}">${t('m_status_' + m.status)}</span></div>
+        <div class="xs muted ltr">${esc(m.email || (m.auth_phone ? '+' + String(m.auth_phone).replace(/^\+/, '') + ' (WhatsApp)' : ''))}${m.phone ? ' · ' + esc(m.phone) : ''}</div>
+        <div class="xs muted">${esc(m.area)}${(m.skills || []).length ? ' · ' + esc(m.skills.map(catLabel).join(LANG === 'ar' ? '، ' : ', ')) : ''}</div>
+        ${m.bio ? `<p class="small">${esc(m.bio)}</p>` : ''}
+        <div class="xs">${t('balance_label')}: ${esc(hrs(m.balance))} · ${esc(rating(m))} · ${esc(t('exchanges_n', { n: m.exchanges_done || 0 }))} · ${esc(fmtDate(m.created_at))}</div>
+        ${acts.length ? `<div class="row wrap-row">${acts.join('')}</div>` : ''}</article>`;
+    }).join('');
+    body = `<div class="chips scroll">${f}</div>${rows || `<p class="empty">${t('no_items')}</p>`}`;
+  } else if (S.adminTab === 'disputes' && A.disputes) {
+    body = A.disputes.map(d => `<article class="card stack" style="gap:6px"><div class="row between"><b>${esc(d.listing_title)}</b><span class="hours">${esc(hrs(d.hours))}</span></div>
+      <p class="small">${t('provider')}: ${esc(d.provider.full_name)} <span class="ltr">${esc(d.provider.phone)}</span></p>
+      <p class="small">${t('receiver')}: ${esc(d.receiver.full_name)} <span class="ltr">${esc(d.receiver.phone)}</span></p>
+      <p class="xs muted">${esc(t('dispute_by', { who: t(d.disputed_by) }))}</p><p class="notice red">${esc(d.dispute_reason)}</p>
+      <div class="row wrap-row"><button class="btn sm" data-act="admResolve" data-id="${esc(d.id)}" data-o="pay_provider">${t('pay_provider')}</button>
+      <button class="btn sm plain" data-act="admResolve" data-id="${esc(d.id)}" data-o="refund_receiver">${t('refund_receiver')}</button></div></article>`).join('') || `<p class="empty">${t('no_items')}</p>`;
+  } else if (S.adminTab === 'reports' && A.reports) {
+    body = A.reports.map(r => `<article class="card stack" style="gap:6px"><b>${esc(r.listing_title || r.target_name || '—')}</b><p class="xs muted">${esc(r.reporter)} · ${esc(fmtDate(r.created_at))}</p>
+      <p class="notice">${esc(r.reason)}</p><div class="row wrap-row">${r.listing_id ? `<button class="btn sm danger" data-act="admReport" data-id="${esc(r.id)}" data-hide="1">${t('hide_listing_close')}</button>` : ''}
+      <button class="btn sm plain" data-act="admReport" data-id="${esc(r.id)}" data-hide="0">${t('close_report')}</button></div></article>`).join('') || `<p class="empty">${t('no_items')}</p>`;
+  }
+  return `<main class="wrap stack app-pad" style="padding-top:20px"><h1>${t('admin_title')}</h1><div class="seg">${tabs}</div><section class="stack">${body}</section></main>`;
+}
+
+function viewHelp() {
+  const secs = HELP[LANG].map(([h, type, c]) => {
+    let inner = '';
+    if (type === 'p') inner = `<p>${esc(c)}</p>`;
+    else if (type === 'qa') inner = c.map(([q, a]) => `<div><b>${esc(q)}</b><p class="muted">${esc(a)}</p></div>`).join('');
+    else inner = `<${type}>${c.map(x => `<li>${esc(x)}</li>`).join('')}</${type}>`;
+    return `<section class="card stack"><h2 style="font-size:19px">${esc(h)}</h2>${inner}</section>`;
+  }).join('');
+  const back = S.me && S.me.status === 'approved' ? '#/browse' : S.session ? '#/pending' : '#/';
+  return `${S.me && S.me.status === 'approved' ? '' : header(false)}<main class="wrap stack-lg ${S.me && S.me.status === 'approved' ? 'app-pad' : ''} help" style="padding-top:20px;padding-bottom:40px">
+    <div class="row between"><h1>${t('help_title')}</h1><a class="btn plain sm" href="${back}">${t('back')}</a></div>${secs}${supportLinks()}</main>`;
+}
+
+/* =========================================================================
+   8. RENDER
+   ========================================================================= */
+let lastView = '';
+function render() {
+  document.documentElement.lang = LANG; document.documentElement.dir = I18N[LANG].dir;
+  document.title = appName();
+  const app = document.getElementById('app');
+  const { r } = route();
+  let html;
+  if (S.booting) html = '<div class="spinner" role="progressbar" aria-label="Loading"></div>';
+  else if (r === 'help') html = (S.me && S.me.status === 'approved') ? header(true) + viewHelp() + nav('') : viewHelp();
+  else if (!S.session) html = viewAuth();
+  else if (!S.me) html = `${header(false)}<main class="wrap"><div class="notice red" style="margin-top:24px">${t('err_generic')}</div><button class="btn" data-act="logout" style="margin-top:12px">${t('logout')}</button></main>`;
+  else if (S.me.status === 'new') html = viewOnboarding();
+  else if (S.me.status === 'pending') html = viewPending();
+  else if (S.me.status === 'suspended') html = viewSuspended();
+  else {
+    const views = { browse: viewBrowse, new: viewNew, exchanges: viewExchanges, wallet: viewWallet, profile: viewProfile, admin: viewAdmin, help: viewHelp };
+    const v = views[r.split('?')[0]] || viewBrowse;
+    html = header(true) + v() + nav(r.split('?')[0]);
+  }
+  const key = r + '|' + LANG;
+  const scrollY = key === lastView ? window.scrollY : 0;
+  const active = document.activeElement && document.activeElement.id;
+  app.innerHTML = html;
+  if (key !== lastView) { window.scrollTo(0, 0); const h = app.querySelector('main h1'); if (h) { h.setAttribute('tabindex', '-1'); } }
+  else { window.scrollTo(0, scrollY); if (active) { const el = document.getElementById(active); if (el) el.focus(); } }
+  lastView = key;
+}
+
+async function onRoute() {
+  const { r } = route();
+  render();
+  if (!S.me || S.me.status !== 'approved') return;
+  try {
+    const base = r.split('?')[0];
+    if (base === 'browse' || base === '') await loadListings();
+    else if (base === 'exchanges') { await refreshExchanges(); }
+    else if (base === 'wallet') { const [l] = await Promise.all([API.ledger(), refreshMe(), refreshExchanges()]); S.ledger = l || []; }
+    else if (base === 'profile') { S.myListings = await API.myListings() || []; S.email = S.email || await API.login(); }
+    else if (base === 'admin' && S.me.is_admin) await loadAdmin();
+    render();
+  } catch (e) { toast(errText(e), true); }
+}
+async function loadListings() {
+  S.listingsLoaded = false; render();
+  S.listings = await API.listings({ kind: S.kind, category: S.cat, q: S.q }) || [];
+  S.listingsLoaded = true;
+}
+async function loadAdmin() {
+  const A = S.admin;
+  if (S.adminTab === 'overview') A.stats = await API.adminStats();
+  if (S.adminTab === 'members') A.members = await API.adminMembers(S.adminFilter === 'all' ? null : S.adminFilter);
+  if (S.adminTab === 'disputes') A.disputes = await API.adminDisputes();
+  if (S.adminTab === 'reports') A.reports = await API.adminReports();
+}
+
+/* =========================================================================
+   9. ACTIONS
+   ========================================================================= */
+const findEx = id => S.exchanges.find(e => e.id === id);
+const otherName = e => { const o = e.provider_id === S.me.id ? e.receiver : e.provider; return (o && o.full_name) || '—'; };
+async function afterExchange() { await refreshAll(); render(); }
+
+const ACTIONS = {
+  lang() { LANG = LANG === 'ar' ? 'en' : 'ar'; store.set('sb_lang', LANG); lastView = ''; render(); },
+  async demoReset() { API.demoReset(); location.hash = '#/'; location.reload(); },
+  async demoApprove() { API.demoApproveMe(); await refreshAll(); go('browse'); },
+  changeEmail() { S.authStep = 'email'; store.del('sb_auth_id'); render(); },
+  authMethod(el) { S.authMethod = el.dataset.m; S.authId = ''; store.set('sb_auth_method', S.authMethod); render(); },
+  async resend() { await run(() => API.sendCode(S.authMethod, S.authId), t('t_updated')).catch(() => {}); },
+  async logout() { await API.signOut(); Object.assign(S, { session: null, me: null, exchanges: [], listings: [], email: '', authStep: 'email', admin: {} }); store.del('sb_auth_id'); location.hash = '#/'; render(); },
+  async refreshMe() { await run(refreshMe).catch(() => {}); if (S.me && S.me.status === 'approved') { await refreshExchanges().catch(() => {}); go('browse'); } else render(); },
+  kind(el) { S.kind = el.dataset.kind; loadListings().then(render).catch(e => toast(errText(e), true)); },
+  cat(el) { S.cat = el.dataset.cat; loadListings().then(render).catch(e => toast(errText(e), true)); },
+  exTab(el) { S.exTab = el.dataset.tab; render(); },
+  async startExchange(el) {
+    const l = S.listings.find(x => x.id === el.dataset.id); if (!l) return;
+    const name = (l.owner && l.owner.full_name) || '—', isOffer = l.kind === 'offer';
+    const short = isOffer && num(S.me.balance) < num(l.hours);
+    const r = await openDialog(`<h2 id="dlg-title">${t(isOffer ? 'modal_request_title' : 'modal_help_title')}</h2>
+      <div class="card" style="background:#F6F3EE"><b>${esc(l.title)}</b><div class="small muted">${esc(name)} · ${esc(hrs(l.hours))}</div></div>
+      <p class="small">${esc(t(isOffer ? 'modal_request_body' : 'modal_help_body', { name, h: hrs(l.hours) }))}</p>
+      ${short ? `<p class="notice red">${esc(t('not_enough', { b: hrs(S.me.balance), h: hrs(l.hours) }))}</p>` : `<div class="field"><label class="lbl" for="note">${t('note_label')}</label><textarea class="inp" id="note" name="note" maxlength="300" placeholder="${esc(t('note_ph'))}"></textarea></div>`}
+      <div class="row" style="justify-content:flex-end"><button class="btn plain" value="cancel">${short ? t('close') : t('cancel')}</button>${short ? '' : `<button class="btn" value="ok">${t('send_request')}</button>`}</div>`);
+    if (!r) return;
+    await run(() => API.requestExchange(l.id, r.note || ''), t('t_requested')).catch(() => {});
+    await refreshAll(); render();
+  },
+  async reportListing(el) {
+    const l = S.listings.find(x => x.id === el.dataset.id); if (!l) return;
+    const reason = await promptBox(t('report_title'), t('report_reason'), true); if (!reason) return;
+    await run(() => API.report(l.id, l.owner_id, reason), t('report_sent')).catch(() => {});
+  },
+  async exAccept(el) { await run(() => API.respondExchange(el.dataset.id, true), t('t_accepted')).catch(() => {}); afterExchange(); },
+  async exDecline(el) { if (!await confirmBox(t('decline'), t('decline_q'), t('decline'), true)) return; await run(() => API.respondExchange(el.dataset.id, false), t('t_declined')).catch(() => {}); afterExchange(); },
+  async exCancel(el) { await run(() => API.cancelExchange(el.dataset.id), t('t_cancelled')).catch(() => {}); afterExchange(); },
+  async exRefund(el) { const e = findEx(el.dataset.id); if (!await confirmBox(t('cancel_refund'), t('cancel_refund_q', { h: hrs(e.hours), name: otherName(e) }), t('confirm'), true)) return;
+    await run(() => API.cancelExchange(e.id), t('t_refunded')).catch(() => {}); afterExchange(); },
+  async exComplete(el) { const e = findEx(el.dataset.id); if (!await confirmBox(t('confirm_done'), t('confirm_done_q', { h: hrs(e.hours), name: otherName(e) }))) return;
+    await run(() => API.completeExchange(e.id), t('t_completed')).catch(() => {}); afterExchange(); },
+  async exDispute(el) { const reason = await promptBox(t('dispute_title'), t('dispute_label'), true); if (!reason) return;
+    await run(() => API.disputeExchange(el.dataset.id, reason), t('t_disputed')).catch(() => {}); afterExchange(); },
+  async exContact(el) {
+    let c; try { c = await run(() => API.contact(el.dataset.id)); } catch { return; }
+    const wa = waNumber(c.phone);
+    await openDialog(`<h2 id="dlg-title">${t('contact_title')}</h2><div class="card stack" style="gap:4px"><b>${esc(c.full_name)}</b><span class="ltr">${esc(c.phone)}</span></div>
+      <div class="row wrap-row"><a class="btn" href="https://wa.me/${esc(wa)}" target="_blank" rel="noopener">${t('whatsapp')}</a><a class="btn ghost" href="tel:${esc(c.phone.replace(/\s/g, ''))}">${t('call')}</a></div>
+      <p class="small muted">${esc(t('contact_note'))}</p><div class="row" style="justify-content:flex-end"><button class="btn plain" value="cancel">${t('close')}</button></div>`);
+  },
+  async exReview(el) {
+    const stars = [1, 2, 3, 4, 5].map(i => `<label data-star="${i}"><input type="radio" name="stars" value="${i}" ${i === 5 ? 'checked' : ''} aria-label="${i}"><span aria-hidden="true">★</span></label>`).join('');
+    const r = await openDialog(`<h2 id="dlg-title">${t('review_title')}</h2><fieldset style="border:0;padding:0;margin:0"><legend class="lbl">${t('stars_label')}</legend><div class="stars" data-stars>${stars}</div></fieldset>
+      <div class="field"><label class="lbl" for="rv">${t('comment_label')}</label><textarea class="inp" id="rv" name="comment" maxlength="300"></textarea></div>
+      <div class="row" style="justify-content:flex-end"><button class="btn plain" value="cancel">${t('cancel')}</button><button class="btn" value="ok">${t('send')}</button></div>`);
+    if (!r) return;
+    await run(() => API.review(el.dataset.id, parseInt(r.stars || '5', 10), r.comment || ''), t('t_reviewed')).catch(() => {}); afterExchange();
+  },
+  async toggleListing(el) {
+    await run(() => API.setListingActive(el.dataset.id, el.dataset.active !== '1'), t('t_updated')).catch(() => {});
+    S.myListings = await API.myListings(); render();
+  },
+  async adminTab(el) { S.adminTab = el.dataset.tab; render(); await run(loadAdmin).catch(() => {}); render(); },
+  async adminFilter(el) { S.adminFilter = el.dataset.f; S.admin.members = null; render(); await run(loadAdmin).catch(() => {}); render(); },
+  async admSet(el) {
+    if (el.dataset.s === 'suspended' && !await confirmBox(t('suspend'), t('suspend_q', { name: el.dataset.name || '' }), t('suspend'), true)) return;
+    await run(() => API.adminSetStatus(el.dataset.id, el.dataset.s), t('t_updated')).catch(() => {}); await loadAdmin(); render();
+  },
+  async admAdjust(el) {
+    const r = await openDialog(`<h2 id="dlg-title">${t('adjust_hours')}</h2>
+      <div class="field"><label class="lbl" for="d">${t('delta_label')}</label><input class="inp ltr" id="d" name="delta" type="number" step="0.5" min="-50" max="50" required></div>
+      <div class="field"><label class="lbl" for="m">${t('memo_label')}</label><input class="inp" id="m" name="memo" maxlength="200" required></div>
+      <div class="row" style="justify-content:flex-end"><button class="btn plain" value="cancel" formnovalidate>${t('cancel')}</button><button class="btn" value="ok">${t('save')}</button></div>`);
+    if (!r) return;
+    await run(() => API.adminAdjust(el.dataset.id, parseFloat(r.delta), r.memo), t('t_updated')).catch(() => {}); await loadAdmin(); render();
+  },
+  async admResolve(el) {
+    if (!await confirmBox(t(el.dataset.o), '', t('confirm'))) return;
+    await run(() => API.adminResolve(el.dataset.id, el.dataset.o), t('t_updated')).catch(() => {}); await loadAdmin(); render();
+  },
+  async admReport(el) { await run(() => API.adminCloseReport(Number(el.dataset.id), el.dataset.hide === '1'), t('t_updated')).catch(() => {}); await loadAdmin(); render(); }
+};
+
+const FORMS = {
+  async sendCode(f) {
+    let id;
+    if (S.authMethod === 'whatsapp') {
+      id = normPhone(f.phone.value);
+      if (!id) return toast(t('err_phone_invalid'), true);
+    } else {
+      id = String(f.email.value || '').trim().toLowerCase();
+      if (!/^\S+@\S+\.\S+$/.test(id)) return toast(t('err_email_invalid'), true);
+    }
+    try { await run(() => API.sendCode(S.authMethod, id)); } catch { return; }
+    S.authId = id; S.authStep = 'code'; store.set('sb_auth_id', id); store.set('sb_auth_method', S.authMethod); render();
+    const c = document.getElementById('code'); if (c) c.focus();
+  },
+  async verify(f) {
+    const code = String(f.code.value || '').replace(/\s/g, '');
+    if (!/^\d{6,10}$/.test(code)) return toast(t('err_code_invalid'), true);
+    try { await run(() => API.verifyCode(S.authMethod, S.authId, code)); } catch { return; }
+    store.del('sb_auth_id'); await afterSignIn();
+  },
+  async profile(f) {
+    const fd = new FormData(f);
+    const p = { full_name: fd.get('full_name') || '', phone: String(fd.get('phone') || '').trim(), area: fd.get('area') || '', bio: fd.get('bio') || '',
+      skills: fd.getAll('skills'), lang: LANG, agree: !!fd.get('agree') || !!(S.me && S.me.agreed_rules_at) };
+    if (S.me && !S.me.agreed_rules_at && !fd.get('agree')) return toast(t('err_rules_not_accepted'), true);
+    try { S.me = await run(() => API.saveProfile(p), t('t_saved')); } catch { return; }
+    await refreshMe();
+    go(S.me.status === 'approved' ? 'profile' : 'pending');
+  },
+  async search(f) { S.q = f.q.value || ''; await loadListings().catch(e => toast(errText(e), true)); render(); },
+  async newListing(f) {
+    const fd = new FormData(f);
+    const l = { kind: fd.get('kind'), category: fd.get('category'), title: String(fd.get('title') || '').trim(), description: String(fd.get('description') || '').trim(),
+      hours: parseFloat(fd.get('hours')), mode: fd.get('mode'), area: String(fd.get('area') || '').trim() };
+    if (l.title.length < 4) return toast(t('err_title_short'), true);
+    try { await run(() => API.createListing(l), t('listing_posted')); } catch { return; }
+    S.kind = l.kind; S.cat = 'all'; S.q = ''; go('browse');
+  }
+};
+
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-act]'); if (!el) return;
+  const fn = ACTIONS[el.dataset.act]; if (!fn) return;
+  e.preventDefault(); Promise.resolve(fn(el, e)).catch(err => console.warn(err));
+});
+document.addEventListener('submit', e => {
+  const f = e.target.closest('[data-form]'); if (!f) return;
+  e.preventDefault(); const fn = FORMS[f.dataset.form]; if (fn) Promise.resolve(fn(f)).catch(err => console.warn(err));
+});
+document.addEventListener('change', e => {
+  const s = e.target.closest('[data-stars]'); if (!s) return;
+  const v = parseInt(e.target.value, 10);
+  s.querySelectorAll('label').forEach(l => l.classList.toggle('on', parseInt(l.dataset.star, 10) <= v));
+});
+window.addEventListener('hashchange', onRoute);
+window.addEventListener('offline', () => toast(t('offline'), true));
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && S.me && S.me.status === 'approved') refreshAll().then(render); });
+
+/* =========================================================================
+   10. BOOT
+   ========================================================================= */
+let signingIn = null;
+function afterSignIn() { if (!signingIn) signingIn = doAfterSignIn().finally(() => { signingIn = null; }); return signingIn; }
+async function doAfterSignIn() {
+  S.session = await API.session();
+  if (!S.session) { S.booting = false; render(); return; }
+  try { await refreshMe(); S.email = await API.login(); S.welcome = await API.welcomeHours(); } catch (e) { toast(errText(e), true); }
+  if (S.me && S.me.lang && !store.get('sb_lang', null)) { LANG = S.me.lang; }
+  S.authStep = 'email';
+  if (/[?&]code=/.test(location.search)) history.replaceState(null, '', location.pathname + location.hash);
+  let target = null;
+  const r = route().r;
+  if (S.me && S.me.status === 'approved') { await refreshExchanges().catch(() => {}); if (r === 'pending') target = '#/browse'; }
+  else if (S.me && S.me.status === 'pending' && r !== 'help') target = '#/pending';
+  S.booting = false;
+  if (target && location.hash !== target) location.hash = target; else onRoute();
+}
+async function boot() {
+  try { API = DEMO ? makeDemoApi() : await makeLiveApi(); }
+  catch (e) { document.getElementById('app').innerHTML = `<main class="wrap"><div class="notice red" style="margin-top:24px">${esc(t('err_network'))}</div></main>`; return; }
+  API.onAuth((ev, s) => {
+    if (ev === 'SIGNED_IN' && !S.session && s) setTimeout(afterSignIn, 0);
+    if (ev === 'SIGNED_OUT') { S.session = null; S.me = null; render(); }
+  });
+  try { S.session = await API.session(); } catch (e) { S.session = null; }
+  if (S.session) { await afterSignIn(); }
+  else { S.booting = false; render(); }
+  if (S.me && S.me.status === 'approved') setInterval(() => { if (document.visibilityState === 'visible') refreshAll().then(() => { if (!dlg.open) render(); }); }, 60000);
+}
+if ('serviceWorker' in navigator && /^https:|^http:\/\/localhost|^http:\/\/127\./.test(location.href)) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
+boot();
+})();
+</script>
+</body>
+</html>
